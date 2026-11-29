@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OrangeMind Browser</title>
+<style>
+:root{--bg:#f7f8fb;--panel:#fff;--soft:#eef3ff;--text:#172033;--muted:#6e778b;--border:#dde3ee;--orange:#e87532;--blue:#3d6df2}
+[data-theme=dark]{--bg:#10131a;--panel:#171b24;--soft:#202a40;--text:#f4f7ff;--muted:#98a2b8;--border:#2d3545;--orange:#ff914d;--blue:#7192ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+.brand{font-weight:800;font-size:18px;white-space:nowrap;margin-right:6px}.brand b{color:var(--orange)}
+.ib{width:36px;height:36px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);cursor:pointer;font-size:15px}
+.ib:hover:not(:disabled){border-color:var(--blue)}.ib:disabled{opacity:.35;cursor:default}
+form{flex:1;display:flex;gap:8px;max-width:820px}
+#q{flex:1;min-width:0;height:38px;padding:0 16px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--text);font:inherit;outline:0}
+#q:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}
+.go{padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--orange),var(--blue));color:#fff;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:6px;padding:10px 14px 0;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--border)}
+.tab{padding:9px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:600 13px inherit;cursor:pointer;white-space:nowrap}
+.tab.on{color:var(--orange);border-color:var(--orange)}
+.eng{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;font-size:12px;color:var(--muted)}
+.chip{padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font-size:12px;text-decoration:none;cursor:pointer}
+.chip:hover{border-color:var(--orange);color:var(--orange)}
+main{max-width:980px;margin:0 auto;padding:6px 14px 60px}
+.home{text-align:center;margin-top:9vh}
+.home h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:0 0 12px}
+.home p{color:var(--muted);line-height:1.6}
+.o{color:var(--orange)}.bl{color:var(--blue)}
+.sec{margin-top:22px}
+.sec h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.res{display:flex;gap:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
+.res img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.res a.t{display:block;font-weight:700;color:var(--blue);text-decoration:none;margin-bottom:3px}
+.res a.t:hover{text-decoration:underline}
+.res p{margin:0;font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ic{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer}
+.ic:hover{box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.ic img{width:100%;height:140px;object-fit:cover;display:block;background:var(--soft)}
+.ic div{padding:7px 9px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{color:var(--muted);font-size:13px;padding:6px 2px}
+.lb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.92);padding:20px}
+.lb.open{display:flex}.lb img{max-width:92vw;max-height:78vh;border-radius:8px}
+.lb a{color:#fff;font-size:13px}
+.lb button{position:absolute;top:16px;right:16px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:640px){.brand{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Orange<b>Mind</b></div>
+  <button class="ib" id="back" title="Back" disabled>◀</button>
+  <button class="ib" id="fwd" title="Forward" disabled>▶</button>
+  <button class="ib" id="reload" title="Reload">⟳</button>
+  <form id="f" autocomplete="off">
+    <input id="q" type="text" placeholder="Search anything or type a web address…" enterkeyhint="search" autofocus />
+    <button class="go" type="submit">Go</button>
+  </form>
+  <button class="ib" id="theme" title="Dark / light">☾</button>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<div class="eng" id="eng"></div>
+<main id="out"></main>
+
+<div class="lb" id="lb">
+  <button id="lbx" aria-label="Close">×</button>
+  <img id="lbi" alt="" />
+  <a id="lba" target="_blank" rel="noopener noreferrer">Open source page ↗</a>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const text = s => new DOMParser().parseFromString(String(s || ""), "text/html").body.textContent.trim();
+const J = async u => { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
+const U = (b, p) => b + "?" + new URLSearchParams(p);
+
+/* ---------- Free, keyless, CORS-friendly sources (shown inside the page) ---------- */
+const SRC = {
+  ai:{name:"Claude’s answer", run: async q => {
+    const s = window.claude ? await claude.use("sample") : null;
+    if (!s) return null;
+    const r = await s("Answer this search query clearly in under 150 words. Plain text, no markdown. Query: " + q);
+    return [{title:"Claude’s answer",url:"https://claude.ai",desc:r.text,long:1}];
+  }},
+  ddg:{name:"DuckDuckGo", run: async q => {
+    const d = await J(U("https://api.duckduckgo.com/",{q,format:"json",no_html:1,skip_disambig:1}));
+    const o = [];
+    if (d.AbstractText) o.push({title:d.Heading||q,url:d.AbstractURL,desc:d.AbstractText,img:d.Image?"https://duckduckgo.com"+d.Image:""});
+    const walk = a => a.forEach(x => x.Topics ? walk(x.Topics) : x.Text && o.push({title:x.Text.split(" - ")[0].slice(0,90),url:x.FirstURL,desc:x.Text}));
+    walk(d.RelatedTopics || []);
+    return o.slice(0,8);
+  }},
+  wiki:{name:"Wikipedia", run: async q => {
+    const d = await J(U("https://en.wikipedia.org/w/api.php",{action:"query",generator:"search",gsrsearch:q,gsrlimit:8,prop:"extracts|pageimages",exintro:1,explaintext:1,exchars:260,piprop:"thumbnail",pithumbsize:160,format:"json",origin:"*"}));
+    return Object.values(d.query?.pages || {}).sort((a,b)=>a.index-b.index).map(p=>({title:p.title,url:"https://en.wikipedia.org/?curid="+p.pageid,desc:p.extract,img:p.thumbnail?.source}));
+  }},
+  arch:{name:"Internet Archive", run: async q => {
+    const d = await J("https://archive.org/advancedsearch.php?"+new URLSearchParams({q,rows:8,output:"json"})+"&fl[]=identifier&fl[]=title&fl[]=description");
+    return d.response.docs.map(x=>({title:x.title,url:"https://archive.org/details/"+x.identifier,desc:Array.isArray(x.description)?x.description[0]:x.description,img:"https://archive.org/services/img/"+x.identifier}));
+  }},
+  hn:{name:"Hacker News", run: async q => (await J(U("https://hn.algolia.com/api/v1/search",{query:q,hitsPerPage:10}))).hits.map(x=>({title:x.title||x.story_title||"(comment)",url:x.url||"https://news.ycombinator.com/item?id="+x.objectID,desc:(x.points||0)+" points · "+(x.num_comments||0)+" comments"}))},
+  gh:{name:"GitHub", run: async q => (await J(U("https://api.github.com/search/repositories",{q,per_page:8}))).items.map(x=>({title:x.full_name+"  ★"+x.stargazers_count,url:x.html_url,desc:x.description}))},
+  so:{name:"Stack Overflow", run: async q => (await J(U("https://api.stackexchange.com/2.3/search/advanced",{q,site:"stackoverflow",pagesize:8,order:"desc",sort:"relevance"}))).items.map(x=>({title:x.title,url:x.link,desc:"Score "+x.score+" · "+x.answer_count+" answers"}))},
+  ol:{name:"Open Library", run: async q => (await J(U("https://openlibrary.org/search.json",{q,limit:8}))).docs.map(x=>({title:x.title,url:"https://openlibrary.org"+x.key,desc:(x.author_name||[]).join(", ")+(x.first_publish_year?" · "+x.first_publish_year:""),img:x.cover_i?"https://covers.openlibrary.org/b/id/"+x.cover_i+"-M.jpg":""}))},
+  osm:{name:"OpenStreetMap", run: async q => (await J(U("https://nominatim.openstreetmap.org/search",{q,format:"json",limit:8}))).map(x=>({title:x.display_name.split(",")[0],url:"https://www.openstreetmap.org/?mlat="+x.lat+"&mlon="+x.lon+"#map=14/"+x.lat+"/"+x.lon,desc:x.display_name}))},
+  itunes:{name:"Music, Movies & Podcasts", run: async q => (await J(U("https://itunes.apple.com/search",{term:q,limit:10}))).results.map(x=>({title:x.trackName||x.collectionName||x.artistName,url:x.trackViewUrl||x.collectionViewUrl||x.artistViewUrl,desc:[x.artistName,x.kind||x.wrapperType].filter(Boolean).join(" · "),img:x.artworkUrl100}))},
+  ov:{name:"Openverse Images", grid:1, run: async q => (await J(U("https://api.openverse.org/v1/images/",{q,page_size:24}))).results.map(x=>({title:x.title||q,url:x.foreign_landing_url,full:x.url,img:x.thumbnail||x.url}))},
+  cm:{name:"Wikimedia Commons", grid:1, run: async q => {
+    const d = await J(U("https://commons.wikimedia.org/w/api.php",{action:"query",generator:"search",gsrsearch:q,gsrnamespace:6,gsrlimit:20,prop:"imageinfo",iiprop:"url",iiurlwidth:400,format:"json",origin:"*"}));
+    return Object.values(d.query?.pages || {}).filter(p=>p.imageinfo).map(p=>{const i=p.imageinfo[0];return {title:p.title.replace("File:",""),url:i.descriptionurl||i.url,full:i.url,img:i.thumburl||i.url};});
+  }},
+  nasa:{name:"NASA Images", grid:1, run: async q => (await J(U("https://images-api.nasa.gov/search",{q,media_type:"image"}))).collection.items.slice(0,16).map(x=>({title:x.data[0].title,url:"https://images.nasa.gov/details/"+x.data[0].nasa_id,full:x.links?.[0]?.href,img:x.links?.[0]?.href})).filter(x=>x.img)}
+};
+
+const TABS = {
+  all:{label:"All",src:["ai","ddg","wiki","arch","hn","gh","so","ol"],eng:"web"},
+  images:{label:"Images",src:["ov","cm","nasa"],eng:"images"},
+  code:{label:"Code",src:["gh","so"],eng:"web"},
+  news:{label:"News & Talk",src:["hn"],eng:"web"},
+  books:{label:"Books",src:["ol","arch"],eng:"web"},
+  places:{label:"Places",src:["osm"],eng:"places"},
+  media:{label:"Music & Video",src:["itunes"],eng:"web"}
+};
+
+/* ---------- Every other search engine: opens in a new tab (they block embedding) ---------- */
+const ENG = {
+  web:[["Google","https://www.google.com/search?q={q}"],["Bing","https://www.bing.com/search?q={q}"],["DuckDuckGo","https://duckduckgo.com/?q={q}"],["Brave","https://search.brave.com/search?q={q}"],["Yahoo","https://search.yahoo.com/search?p={q}"],["Yandex","https://yandex.com/search/?text={q}"],["Startpage","https://www.startpage.com/do/search?q={q}"],["Ecosia","https://www.ecosia.org/search?q={q}"],["Qwant","https://www.qwant.com/?q={q}"],["Baidu","https://www.baidu.com/s?wd={q}"],["Mojeek","https://www.mojeek.com/search?q={q}"],["SearXNG","https://searx.be/search?q={q}"],["YouTube","https://www.youtube.com/results?search_query={q}"],["Reddit","https://www.reddit.com/search/?q={q}"]],
+  images:[["Google Images","https://www.google.com/search?tbm=isch&q={q}"],["Bing Images","https://www.bing.com/images/search?q={q}"],["DDG Images","https://duckduckgo.com/?iax=images&ia=images&q={q}"],["Brave Images","https://search.brave.com/images?q={q}"],["Yahoo Images","https://images.search.yahoo.com/search/images?p={q}"],["Yandex Images","https://yandex.com/images/search?text={q}"],["Pinterest","https://www.pinterest.com/search/pins/?q={q}"],["Flickr","https://www.flickr.com/search/?text={q}"],["Unsplash","https://unsplash.com/s/photos/{q}"],["Pexels","https://www.pexels.com/search/{q}/"]],
+  places:[["Google Maps","https://www.google.com/maps/search/{q}"],["Bing Maps","https://www.bing.com/maps?q={q}"],["OpenStreetMap","https://www.openstreetmap.org/search?query={q}"]]
+};
+
+let tab = "all", hist = [], idx = -1, token = 0, query = "";
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+function drawTabs(){
+  $("#tabs").innerHTML = Object.entries(TABS).map(([k,t]) => `<button class="tab ${k===tab?"on":""}" data-t="${k}">${t.label}</button>`).join("");
+}
+function drawEngines(){
+  const q = encodeURIComponent(query);
+  $("#eng").innerHTML = query
+    ? "Open in: " + ENG[TABS[tab].eng].map(([n,u]) => `<a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(u.replace("{q}", q))}">${esc(n)}</a>`).join("")
+    : "";
+}
+function drawHome(){
+  const recent = store.get("recent", []);
+  $("#out").innerHTML = `<div class="home"><h1>Think <span class="o">boldly</span>.<br>Search <span class="bl">freely</span>.</h1>
+    <p>No accounts, no API keys. Type a question, a topic, or a web address and press Enter.<br>Results come from Wikipedia, DuckDuckGo, GitHub, Stack Overflow, Open Library, Openverse, NASA and more.</p>
+    <div>${recent.map(r => `<a class="chip" href="#" data-r="${esc(r)}">${esc(r)}</a> `).join("")}</div></div>`;
+  $("#eng").innerHTML = "";
+}
+function navState(){ $("#back").disabled = idx <= 0; $("#fwd").disabled = idx >= hist.length - 1; }
+
+const looksLikeUrl = s => /^https?:\/\/\S+$/i.test(s) || /^www\.\S+\.\S+$/i.test(s) || /^[\w-]+(\.[\w-]+)*\.(com|org|net|io|dev|app|ai|co|edu|gov|in|uk|info|me)(\/\S*)?$/i.test(s);
+
+function go(q, t = tab, push = true){
+  q = q.trim(); if (!q) return;
+  query = q; tab = t; $("#q").value = q;
+  if (push){ hist = hist.slice(0, idx + 1); hist.push({q, t}); idx = hist.length - 1; }
+  const recent = [q, ...store.get("recent", []).filter(x => x !== q)].slice(0, 8);
+  store.set("recent", recent);
+  navState(); drawTabs(); drawEngines(); run();
+}
+
+async function run(){
+  const my = ++token, out = $("#out");
+  out.innerHTML = "";
+  if (looksLikeUrl(query)){
+    const url = /^https?:\/\//i.test(query) ? query : "https://" + query;
+    out.innerHTML = `<div class="sec"><h2>Web address</h2><div class="res"><div><a class="t" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Open ${esc(url)} ↗</a><p>Most sites can’t be shown inside another page, so addresses open in a new tab.</p></div></div></div>`;
+    window.open(url, "_blank", "noopener");
+  }
+  TABS[tab].src.forEach(key => {
+    const s = SRC[key], sec = document.createElement("div");
+    sec.className = "sec";
+    sec.innerHTML = `<h2>${esc(s.name)}</h2><div class="body"><div class="msg">Searching…</div></div>`;
+    out.appendChild(sec);
+    s.run(query).then(items => {
+      if (my !== token) return;
+      if (items === null){ sec.remove(); return; }
+      items = (items || []).filter(i => i.title && i.url);
+      const body = sec.querySelector(".body");
+      if (!items.length){ body.innerHTML = `<div class="msg">No results.</div>`; return; }
+      body.innerHTML = s.grid
+        ? `<div class="grid">${items.map((i,n) => `<div class="ic" data-n="${n}"><img loading="lazy" src="${esc(i.img)}" alt="${esc(i.title)}" onerror="this.closest('.ic').remove()"><div>${esc(i.title)}</div></div>`).join("")}</div>`
+        : items.map(i => `<div class="res">${i.img ? `<img loading="lazy" src="${esc(i.img)}" alt="" onerror="this.remove()">` : ""}<div><a class="t" target="_blank" rel="noopener noreferrer" href="${esc(i.url)}">${esc(text(i.title))}</a><p style="white-space:pre-wrap">${esc(text(i.desc).slice(0,i.long?4000:280))}</p></div></div>`).join("");
+      if (s.grid) sec._items = items;
+    }).catch(err => {
+      if (my !== token) return;
+      sec.querySelector(".body").innerHTML = `<div class="msg">Blocked here (${esc(err.message)}). Download the file and open it in your browser for live results, or use the “Open in” engines above.</div>`;
+    });
+  });
+}
+
+/* ---------- Events ---------- */
+$("#f").addEventListener("submit", e => { e.preventDefault(); go($("#q").value); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); go($("#q").value); } });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b && query) go(query, b.dataset.t, false), hist[idx] && (hist[idx].t = b.dataset.t); else if (b){ tab = b.dataset.t; drawTabs(); } });
+$("#back").onclick = () => { if (idx > 0){ idx--; go(hist[idx].q, hist[idx].t, false); } };
+$("#fwd").onclick = () => { if (idx < hist.length - 1){ idx++; go(hist[idx].q, hist[idx].t, false); } };
+$("#reload").onclick = () => query && go(query, tab, false);
+$("#out").addEventListener("click", e => {
+  const r = e.target.closest("[data-r]"); if (r){ e.preventDefault(); go(r.dataset.r); return; }
+  const c = e.target.closest(".ic"); if (!c) return;
+  const it = c.closest(".sec")._items[+c.dataset.n];
+  $("#lbi").src = it.full || it.img; $("#lbi").onerror = () => { $("#lbi").src = it.img; };
+  $("#lba").href = it.url; $("#lb").classList.add("open");
+});
+const closeLb = () => { $("#lb").classList.remove("open"); $("#lbi").src = ""; };
+$("#lbx").onclick = closeLb;
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+$("#theme").onclick = () => {
+  const d = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = d; store.set("theme", d);
+  $("#theme").textContent = d === "dark" ? "☀" : "☾";
+};
+(function init(){
+  const t = store.get("theme", "light");
+  document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀" : "☾";
+  drawTabs(); drawHome();
+})();
+</script>
+</body>
+</html>
