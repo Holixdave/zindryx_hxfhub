@@ -67,78 +67,41 @@
     <a class="back" href="/docs">Back to help</a>
   </div>
   <h1>Terms & Conditions</h1>
-  <p class="sub" id="subtitle">&nbsp;</p>
+  <p class="sub">March 2026 • 08:00 AM</p>
 
   <div class="doc">
-    <div id="loading"><div class="skeleton" style="width:60%"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton" style="width:80%"></div></div>
-    <div id="error" class="state hidden"><p id="error-text">Couldn't load this page.</p><button class="btn" id="retry">Try again</button></div>
-    <div id="content" class="hidden"></div>
+    <p>Welcome to Zindryx. By accessing or using our platform, you agree to be bound by these Terms of Service. Please read them carefully before using the app.</p>
+    <p class="bold">Terms of Service</p>
+    <p class="bold">Eligibility</p>
+    <p>You must be at least 13 years old to use Zindryx. By creating an account, you confirm that you meet this age requirement and have the capacity to enter into a binding agreement.</p>
+    <p class="bold">Account Responsibility</p>
+    <p>You are responsible for maintaining the confidentiality of your login credentials. Do not share your password with anyone. Zindryx is not liable for any unauthorized access to your account.</p>
+    <p class="bold">Use of Platform</p>
+    <p>You must provide accurate and complete information during registration. Fake or misleading accounts may be suspended without notice.</p>
+    <p>Zindryx is designed for educational purposes including study materials, past questions, and collaborative learning. You agree to use the platform only for lawful and educational purposes.</p>
+    <p>You must not upload, share, or distribute content that is harmful, offensive, plagiarised, or violates any applicable law.</p>
+    <p>Automated access, scraping, or any form of data extraction from Zindryx is strictly prohibited without prior written consent.</p>
+    <p class="bold">Intellectual Property</p>
+    <p>All content on Zindryx including text, graphics, logos, study materials, and software are the intellectual property of Zindryx or its content providers. You may not reproduce, modify, or distribute any part of the platform without permission.</p>
+    <p>User-generated content such as notes and chat messages remain your property, but by posting them on Zindryx you grant us a non-exclusive license to display and distribute that content within the platform.</p>
+    <p class="bold">Payments and Subscriptions</p>
+    <p>Some features on Zindryx may require payment. All payments are final and non-refundable unless stated otherwise.</p>
+    <p>Zindryx reserves the right to change pricing at any time. Users will be notified of any price changes before they take effect.</p>
+    <p class="bold">Termination</p>
+    <p>Zindryx reserves the right to suspend or terminate your account at any time if you violate these terms or engage in behaviour that harms the platform or other users.</p>
+    <p>You may delete your account at any time through the app settings. Deleting your account will remove your data in accordance with our Privacy Policy.</p>
+    <p class="bold">Limitation of Liability</p>
+    <p>Zindryx is provided on an as-is basis. We do not guarantee uninterrupted access or error-free performance of the platform.</p>
+    <p>Zindryx shall not be held liable for any indirect, incidental, or consequential damages arising from your use of the platform.</p>
+    <p class="bold">Changes to Terms</p>
+    <p>We may update these Terms from time to time. Continued use of Zindryx after changes are posted constitutes your acceptance of the revised Terms. We encourage you to review this page regularly.</p>
+    <p class="bold">Contact Us</p>
+    <p>If you have any questions about these Terms, please reach out to us through the Help &amp; Support section in the app or email support@hxfhub.com.</p>
   </div>
 
   <p class="foot">Questions? <a href="mailto:support@hxfhub.com">support@hxfhub.com</a> · <a href="/privacy">Privacy Policy</a></p>
 </div>
 
-<script type="module">
-  const COLLECTION = "terms_condition";   // same collection the Zindryx app reads
-  const HIGHLIGHT = ["zindryx", "hxf hub", "hxf", "kore", "guru"];  // same words the app highlights
-  const $ = (id) => document.getElementById(id);
-
-  // The app stores one document with fields policy_1, policy_2 ... and BoldPolicy_1 ... (headings).
-  function parse(data) {
-    const out = [];
-    for (const [k, v] of Object.entries(data)) {
-      const m = /^(BoldPolicy|policy)_(\d+)$/.exec(k);
-      const text = typeof v === "string" ? v.trim() : "";
-      if (m && text) out.push({ n: parseInt(m[2], 10), text, bold: m[1] === "BoldPolicy" });
-    }
-    return out.sort((a, b) => a.n - b.n);
-  }
-
-  // Wrap highlight words in <mark>, building DOM nodes (no innerHTML, so Firestore text can't inject markup).
-  const re = new RegExp("(" + HIGHLIGHT.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
-  function fill(el, text) {
-    text.split(re).forEach((part, i) => {
-      if (i % 2) { const m = document.createElement("mark"); m.textContent = part; el.appendChild(m); }
-      else if (part) el.appendChild(document.createTextNode(part));
-    });
-  }
-
-  function view(name) {
-    ["loading", "error", "content"].forEach(id => $(id).classList.toggle("hidden", id !== name));
-  }
-
-  async function load() {
-    view("loading");
-    try {
-      const FB = "https://www.gstatic.com/firebasejs/10.13.0/";
-      const [a, f] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-firestore.js")]);
-      const app = a.initializeApp({
-        apiKey: "AIzaSyCNSBIH65aJRhW9g90nKU58xd2HsvUnIEo", authDomain: "my-jamb-app.firebaseapp.com",
-        projectId: "my-jamb-app", storageBucket: "my-jamb-app.firebasestorage.app",
-        messagingSenderId: "317049651307", appId: "1:317049651307:web:0bf600cf4435a10a2c712e"
-      });
-      const snap = await f.getDocs(f.query(f.collection(f.getFirestore(app), COLLECTION), f.limit(1)));
-      const doc = snap.docs[0];
-      if (!doc) { $("error-text").textContent = "This page isn't available yet."; $("retry").classList.add("hidden"); view("error"); return; }
-      const data = doc.data();
-      const items = parse(data);
-      if (!items.length) { $("error-text").textContent = "This page isn't available yet."; $("retry").classList.add("hidden"); view("error"); return; }
-      const box = $("content");
-      box.replaceChildren();
-      items.forEach(it => { const p = document.createElement("p"); if (it.bold) p.className = "bold"; fill(p, it.text); box.appendChild(p); });
-      const sub = [data.date, data.time].filter(x => typeof x === "string" && x).join(" • ");
-      $("subtitle").textContent = sub || " ";
-      view("content");
-    } catch (e) {
-      console.error("Couldn't load terms_condition:", e.code, e.message);
-      $("error-text").textContent = e.code === "permission-denied" ? "This page is temporarily unavailable." : "Couldn't load this page. Check your connection and try again.";
-      $("retry").classList.remove("hidden");
-      view("error");
-    }
-  }
-  $("retry").addEventListener("click", load);
-  load();
-</script>
 <script>
   // Theme toggle logic - exact same as docs.html
   (function () {
