@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://linking.chadivavirtuals.name.ng/terms">
 <meta name="robots" content="index,follow">
 <meta name="description" content="Terms & Conditions for the Zindryx app.">
-<meta name="theme-color" content="#BB86FC">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
 <link rel="shortcut icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
 <link rel="apple-touch-icon" href="https://linking.chadivavirtuals.name.ng/zindryx-logo.png">
@@ -20,7 +20,7 @@
   (function () {
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    document.documentElement.setAttribute("data-theme", stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    document.documentElement.setAttribute("data-theme", stored || ("light"));
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root { --accent:#BB86FC; --accent-strong:#3D2358; --radius:14px; --font-head:'Poppins',sans-serif; --font-body:'Lora',serif; }
-  [data-theme="light"] { --bg:#F5F5F5; --surface:#FFFFFF; --surface-2:#FBFAFC; --border:#E4DEEC; --text:#1A0033; --text-secondary:#5C5468; --text-muted:#8B8494; --danger:#B3261E; }
+  [data-theme="light"] { --bg:#FAF7F2; --surface:#FFFFFF; --surface-2:#FDFBF8; --border:#ECE4D8; --text:#1A0033; --text-secondary:#5C5468; --text-muted:#8B8494; --danger:#B3261E; }
   [data-theme="dark"] { --bg:#131019; --surface:#1C1C1E; --surface-2:#1A1A24; --border:#2E2A38; --text:#F2EEFA; --text-secondary:#B8B0C6; --text-muted:#837C90; --danger:#E5695F; }
   * { box-sizing: border-box; }
   body { margin:0; font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.7; }
@@ -121,7 +121,7 @@
     darkBtn.addEventListener("click", function () { applyTheme("dark"); });
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    var initial = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var initial = stored || ("light");
     setActive(initial);
   })();
 </script>

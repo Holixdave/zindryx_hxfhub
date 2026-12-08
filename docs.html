@@ -56,7 +56,7 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#BB86FC">
+<meta name="theme-color" content="#FAF7F2">
 
 <!-- Site icon: browser tab, bookmarks, home-screen shortcuts and link previews all use these -->
 <link rel="icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
@@ -76,7 +76,7 @@
     document.documentElement.classList.add("js");
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var theme = stored || ("light");
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
@@ -94,7 +94,7 @@
     --font-body: 'Lora', serif;
   }
   [data-theme="light"] {
-    --bg: #F5F5F5; --surface: #FFFFFF; --surface-2: #FBFAFC; --border: #E4DEEC;
+    --bg: #FAF7F2; --surface: #FFFFFF; --surface-2: #FDFBF8; --border: #ECE4D8;
     --text: #1A0033; --text-secondary: #5C5468; --text-muted: #8B8494;
     --ok: #2E7D32; --ok-bg: #E8F5E9;
   }
@@ -1017,7 +1017,8 @@
 <footer class="footer">
   <div class="container">
     <div>Zindryx by Hxf Hub</div>
-    <div class="links"><a href="/ooor_web">OOOR AI</a><a href="/zindryx_join">Download</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:support@hxfhub.com">Support</a></div>
+    <div class="links"><a href="/ooor_web">OOOR AI</a><a href="/zindryx_join">Download</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:support@hxfhub.com">Support</a><a href="https://github.com/Holixdave/zindryx_hxfhub" target="_blank" rel="noopener">GitHub</a></div>
+    <p style="font-size:12.5px;margin-top:10px">Messages and group data are stored on Google Firebase Firestore.</p>
     <div class="theme-row"><button class="theme-btn" id="theme-light-btn">Light</button><button class="theme-btn" id="theme-dark-btn">Dark</button></div>
   </div>
 </footer>
@@ -1036,7 +1037,7 @@
       document.getElementById("theme-dark-btn").classList.toggle("active", t === "dark");
       set(t);
     }
-    apply(get() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    apply(get() || ("light"));
     document.getElementById("theme-light-btn").addEventListener("click", function () { apply("light"); });
     document.getElementById("theme-dark-btn").addEventListener("click", function () { apply("dark"); });
   })();

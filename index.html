@@ -7,7 +7,7 @@
 <meta name="description" content="Zindryx is a JAMB and WAEC study app: practise CBT exams together, study with AI and chat safely. Got an invite code? Join your group here.">
 <link rel="canonical" href="https://linking.chadivavirtuals.name.ng/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#BB86FC">
+<meta name="theme-color" content="#FAF7F2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite",
 "name":"Zindryx",
@@ -36,7 +36,7 @@
   (function () {
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var theme = stored || ("light");
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
@@ -65,10 +65,10 @@
   /* Light + dark are both explicit sets, switched via [data-theme] on <html> —
      no hardcoded bg anywhere else in this file references a raw color. */
   [data-theme="light"] {
-    --bg: #F5F5F5;
+    --bg: #FAF7F2;
     --surface: #FFFFFF;
-    --surface-2: #FBFAFC;
-    --border: #E4DEEC;
+    --surface-2: #FDFBF8;
+    --border: #ECE4D8;
     --text: #1A0033;
     --text-secondary: #5C5468;
     --text-muted: #8B8494;
@@ -467,7 +467,7 @@
       document.getElementById("theme-dark-btn").classList.toggle("active", theme === "dark");
       setStoredTheme(theme);
     }
-    var systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var systemTheme = "light";
     applyTheme(getStoredTheme() || systemTheme);
     document.getElementById("theme-light-btn").addEventListener("click", function () { applyTheme("light"); });
     document.getElementById("theme-dark-btn").addEventListener("click", function () { applyTheme("dark"); });

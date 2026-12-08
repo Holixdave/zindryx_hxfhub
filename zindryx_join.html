@@ -7,7 +7,7 @@
 <meta name="description" content="Download the Zindryx Android app for JAMB and WAEC practice. Get the latest version or any earlier release.">
 <link rel="canonical" href="https://linking.chadivavirtuals.name.ng/zindryx_join">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#BB86FC">
+<meta name="theme-color" content="#FAF7F2">
 
 <!-- Site icon: browser tab, bookmarks, home-screen shortcuts and link previews all use these -->
 <link rel="icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
@@ -26,7 +26,7 @@
   (function () {
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var theme = stored || ("light");
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
@@ -54,10 +54,10 @@
   /* Light + dark are both explicit sets, switched via [data-theme] on <html> —
      no hardcoded bg anywhere else in this file references a raw color. */
   [data-theme="light"] {
-    --bg: #F5F5F5;
+    --bg: #FAF7F2;
     --surface: #FFFFFF;
-    --surface-2: #FBFAFC;
-    --border: #E4DEEC;
+    --surface-2: #FDFBF8;
+    --border: #ECE4D8;
     --text: #1A0033;
     --text-secondary: #5C5468;
     --text-muted: #8B8494;
@@ -226,7 +226,7 @@
       document.getElementById("theme-dark-btn").classList.toggle("active", t === "dark");
       set(t);
     }
-    apply(get() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    apply(get() || ("light"));
     document.getElementById("theme-light-btn").addEventListener("click", function () { apply("light"); });
     document.getElementById("theme-dark-btn").addEventListener("click", function () { apply("dark"); });
   })();
