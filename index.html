@@ -15,7 +15,6 @@
 "url":"https://linking.chadivavirtuals.name.ng/"}
 </script>
 
-<!-- Site icon: browser tab, bookmarks, home-screen shortcuts and link previews all use these -->
 <link rel="icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
 <link rel="shortcut icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
 <link rel="apple-touch-icon" href="https://linking.chadivavirtuals.name.ng/zindryx-logo.png">
@@ -32,28 +31,23 @@
   try { if ((new URLSearchParams(location.search).get("code") || "").trim()) document.documentElement.classList.add("has-code"); } catch (e) {}
 </script>
 <script>
-  // Runs before paint so there's no flash of the wrong theme.
   (function () {
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    var theme = stored || ("light");
+    var mode = (stored === "light" || stored === "dark" || stored === "system") ? stored : "system";
+    var theme = mode === "system" ? (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-mode", mode);
   })();
 </script>
 
-<!-- Zindryx type system: Poppins for headings, Lora for body — matches main.dart -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <style>
-  /* ============================================================
-     THEME TOKENS
-     Light values + dark overrides under prefers-color-scheme.
-     Brand purple (#BB86FC) is the one constant across both —
-     matches the single accent your app uses everywhere.
-     ============================================================ */
-  /* Tokens that don't change between themes */
+  
+  
   :root {
     --accent: #BB86FC;
     --accent-strong: #3D2358;
@@ -62,9 +56,9 @@
     --font-body: 'Lora', serif;
   }
 
-  /* Light + dark are both explicit sets, switched via [data-theme] on <html> —
-     no hardcoded bg anywhere else in this file references a raw color. */
+  
   [data-theme="light"] {
+    --btn-bg: #111111; --btn-fg: #FFFFFF;
     --bg: #FAF7F2;
     --surface: #FFFFFF;
     --surface-2: #FDFBF8;
@@ -79,6 +73,7 @@
   }
 
   [data-theme="dark"] {
+    --btn-bg: #FFFFFF; --btn-fg: #111111;
     --bg: #131019;
     --surface: #1C1C1E;
     --surface-2: #1A1A24;
@@ -102,8 +97,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 28px 20px;
+    padding: 0 20px 28px;
   }
+  .landing, .card { margin-top: 28px; }
 
   .wordmark {
     font-family: var(--font-head);
@@ -151,7 +147,7 @@
     font-family: var(--font-head);
     font-size: 14.5px; font-weight: 600;
     cursor: pointer;
-    background: var(--accent); color: var(--accent-strong);
+    background: var(--btn-bg); color: var(--btn-fg);
     transition: opacity 0.15s;
   }
   button:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -241,7 +237,7 @@
   }
   .theme-btn.active { background: var(--accent); color: var(--accent-strong); border-color: transparent; }
 
-  /* ---------- Landing (shown when there is no code) ---------- */
+  
   .landing { max-width: 440px; width: 100%; }
   .landing h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; text-align: left; }
   .landing .lead { font-size: 15px; line-height: 1.65; color: var(--text-secondary); margin: 0 0 20px; }
@@ -252,9 +248,9 @@
   .panel h2 { font-family: var(--font-head); font-size: 14px; font-weight: 600; margin: 0 0 4px; }
   .panel p { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin: 0 0 12px; }
   .btn-link {
-    display: block; width: 100%; padding: 13px; border-radius: 10px; text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border-radius: 10px; text-align: center;
     font-family: var(--font-head); font-size: 14.5px; font-weight: 600; text-decoration: none;
-    background: var(--accent); color: var(--accent-strong); border: none; cursor: pointer;
+    background: var(--btn-bg); color: var(--btn-fg); border: none; cursor: pointer;
   }
   .btn-link.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); margin-top: 10px; }
   .code-row { display: flex; gap: 8px; }
@@ -279,7 +275,7 @@
   html.has-code .card[style] { display: block !important; }
   .landing.hidden { display: none !important; }
 
-  /* ---------- Bottom sheet ---------- */
+  
   .sheet-backdrop {
     position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 50;
     opacity: 0; pointer-events: none; transition: opacity 0.2s;
@@ -302,14 +298,69 @@
     display: flex; align-items: center; justify-content: center;
   }
   @media (prefers-reduced-motion: reduce) { .sheet, .sheet-backdrop { transition: none; } }
+
+  
+  .topbar { position: sticky; top: 0; z-index: 40; width: calc(100% + 40px); margin: 0 -20px; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .topbar .bar { max-width: 1040px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; gap: 12px; }
+  .brand { font-family: var(--font-head); font-weight: 700; font-size: 20px; letter-spacing: .02em; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand img { width: 26px; height: 26px; }
+  .topbar .seg { margin-left: auto; }
+  .menu-btn { display: flex; order: -1; width: 40px; height: 40px; padding: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0; }
+  .menu-btn svg, .seg button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-top, .drawer-dl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-head); font-weight: 600; text-decoration: none; background: var(--btn-bg); color: var(--btn-fg); border-radius: 8px; }
+  .btn-top { padding: 8px 14px; font-size: 13px; flex-shrink: 0; }
+  .drawer-dl { padding: 13px; font-size: 14.5px; border-radius: 10px; margin-top: auto; }
+  .dl::before { content: ""; width: 16px; height: 16px; flex-shrink: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .seg { position: relative; display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; flex-shrink: 0; }
+  .seg button { position: relative; z-index: 1; width: 34px; height: 30px; padding: 0; border: 0; background: transparent; color: var(--text-muted); border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color .2s; }
+  .seg button[aria-pressed="true"] { color: var(--text); }
+  .seg .thumb { position: absolute; z-index: 0; top: 3px; left: 3px; width: 34px; height: 30px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border), 0 1px 3px rgba(0,0,0,.12); transition: transform .25s cubic-bezier(.4,0,.2,1); }
+  .seg[data-mode="light"] .thumb { transform: translateX(36px); }
+  .seg[data-mode="dark"] .thumb { transform: translateX(72px); }
+  .seg button:focus-visible, .menu-btn:focus-visible, .drawer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .drawer { position: fixed; z-index: 80; top: 0; bottom: 0; left: 0; width: min(86vw, 340px); background: var(--bg); border-right: 1px solid var(--border); transform: translateX(-102%); transition: transform .28s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; padding: 16px 16px 24px; overflow-y: auto; visibility: hidden; }
+  .menu-open .drawer { transform: none; visibility: visible; box-shadow: 8px 0 32px rgba(0,0,0,.25); }
+  .menu-open .scrim { opacity: 1; pointer-events: auto; }
+  .menu-open body { overflow: hidden; }
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .drawer nav { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+  .drawer nav a { font-family: var(--font-head); font-size: 16px; font-weight: 500; color: var(--text); text-decoration: none; padding: 13px 14px; border-radius: 12px; }
+  .drawer nav a:hover, .drawer nav a.active { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .drawer-label { font-family: var(--font-head); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px 4px; }
+  @media (max-width: 720px) { .topbar .seg { display: none; } .btn-top { margin-left: auto; } }
+  @media (max-width: 380px) { .topbar .brand { font-size: 17px; } .btn-top { padding: 8px 10px; } }
 </style>
 </head>
 <body>
 
-<div class="wordmark"><img src="https://linking.chadivavirtuals.name.ng/zindryx-logo.png" alt="" aria-hidden="true">ZINDRYX</div>
+<header class="topbar">
+  <div class="bar">
+    <button class="menu-btn" id="menu-open" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="/"><img src="https://linking.chadivavirtuals.name.ng/zindryx-logo.png" alt="" aria-hidden="true">ZINDRYX</a>
+    <div class="seg" role="group" aria-label="Theme" data-mode="system"><span class="thumb"></span>
+        <button type="button" data-mode="system" aria-label="System theme" title="System"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button type="button" data-mode="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    <a class="btn-top dl" href="/zindryx_join">Download</a>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top">
+    <a class="brand" href="/"><img src="https://linking.chadivavirtuals.name.ng/zindryx-logo.png" alt="" aria-hidden="true">ZINDRYX</a>
+    <div class="seg" role="group" aria-label="Theme" data-mode="system"><span class="thumb"></span>
+        <button type="button" data-mode="system" aria-label="System theme" title="System"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button type="button" data-mode="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+  </div>
+  <p class="drawer-label">Menu</p>
+  <nav aria-label="Pages"><a href="/" class="active">Join a group</a><a href="/zindryx_join">Download</a><a href="/docs">About &amp; features</a><a href="/ooor_web">OOOR AI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  <a class="drawer-dl dl" href="/zindryx_join">Download for Android</a>
+</aside>
 
-
-<!-- Landing: what people see when they open the site with no invite code -->
 <main class="landing" id="landing">
   <h1>Study smarter.<br>Chat with your campus.</h1>
   <p class="lead">Zindryx is a JAMB and WAEC study app. Practise CBT exams together in real time, study with an AI built for learning, and chat in a safe space. Got an invite code? Join your group below.</p>
@@ -324,7 +375,7 @@
     <p class="error-text hidden" id="code-error" style="margin:10px 0 0;"></p>
   </div>
 
-  <a class="btn-link" href="/zindryx_join">Download Zindryx</a>
+  <a class="btn-link dl" href="/zindryx_join">Download Zindryx</a>
   <a class="btn-link secondary" href="#" id="open-app-landing">Open in app</a>
 
   <div class="feature-grid" style="margin-top:18px;">
@@ -343,7 +394,6 @@
   </div>
 </main>
 
-<!-- Bottom sheet -->
 <div class="sheet-backdrop" id="sheet-backdrop"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
   <div class="grab"></div>
@@ -355,8 +405,7 @@
 
 <div class="card" style="display:none">
 
-  <!-- Loading -->
-  <div id="view-loading">
+    <div id="view-loading">
     <div class="zx-loader-wrap">
       <svg class="zx-center-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
         <polygon points="12,4 20,8.5 12,13 4,8.5"/>
@@ -371,8 +420,7 @@
     <p class="muted" style="margin:16px 0 0;">Checking invite…</p>
   </div>
 
-  <!-- Invalid / expired -->
-  <div id="view-invalid" class="hidden">
+    <div id="view-invalid" class="hidden">
     <div class="icon-x">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
     </div>
@@ -383,8 +431,7 @@
     <button id="another-btn" class="secondary">Enter another code</button>
   </div>
 
-  <!-- Sign-in required -->
-  <div id="view-signin" class="hidden">
+    <div id="view-signin" class="hidden">
     <div class="avatar" id="signin-avatar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 15c2.8.2 4.7 1.9 4.7 5"/></svg>
     </div>
@@ -410,8 +457,7 @@
     <p class="muted" style="margin-top:16px;">Signing in accepts this invite to Zindryx's Terms & Privacy Policy.</p>
   </div>
 
-  <!-- Join -->
-  <div id="view-join" class="hidden">
+    <div id="view-join" class="hidden">
     <div class="avatar" id="group-avatar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 15c2.8.2 4.7 1.9 4.7 5"/></svg>
     </div>
@@ -422,8 +468,7 @@
     <p class="error-text hidden" id="join-error"></p>
   </div>
 
-  <!-- Success -->
-  <div id="view-success" class="hidden">
+    <div id="view-success" class="hidden">
     <div class="icon-check">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>
     </div>
@@ -438,50 +483,45 @@
 <div class="footer">
   Messages are stored on Firebase Google Firestore.<br>
   <a href="#" id="learn-more-link">Learn more</a> about how Zindryx handles invites.<br><a href="/zindryx_join">Download the app</a><br><a href="/docs">About Zindryx: features and help</a><br>Zindryx on Chadiva Virtuals
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;justify-content:center"><a href="https://chat.whatsapp.com/DsaqHaCM2Zc9n6QEQnRcVg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/whatsapp" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">WhatsApp group</a><a href="https://www.facebook.com/profile.php?id=61585533073525" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/facebook" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Facebook</a></div>
-  <div class="theme-row">
-    <button class="theme-btn" id="theme-light-btn">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.6" y2="17.4"/><line x1="17.4" y1="6.6" x2="19.1" y2="4.9"/></svg>
-      Light
-    </button>
-    <button class="theme-btn" id="theme-dark-btn">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.5 14.5a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11z"/></svg>
-      Dark
-    </button>
-  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;justify-content:center"><a href="https://chat.whatsapp.com/DsaqHaCM2Zc9n6QEQnRcVg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/whatsapp" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">WhatsApp group</a><a href="https://www.facebook.com/profile.php?id=61585533073525" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/facebook" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Facebook</a></div>
 </div>
 
 <script>
-  // Standalone, no imports — always runs regardless of whether the
-  // Firebase module below succeeds or fails to load.
   (function () {
-    var memoryTheme = null;
-    function getStoredTheme() {
-      try { return localStorage.getItem("zindryx-theme"); } catch (e) { return memoryTheme; }
+    var root = document.documentElement, mem = null;
+    var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    function get() { try { return localStorage.getItem("zindryx-theme"); } catch (e) { return mem; } }
+    function set(v) { try { localStorage.setItem("zindryx-theme", v); } catch (e) { mem = v; } }
+    function apply(mode, save) {
+      var theme = mode === "system" ? (mq && mq.matches ? "dark" : "light") : mode;
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-mode", mode);
+      document.querySelectorAll(".seg").forEach(function (g) {
+        g.setAttribute("data-mode", mode);
+        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+      });
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = theme === "dark" ? "#131019" : "#FAF7F2";
+      if (save) set(mode);
     }
-    function setStoredTheme(value) {
-      try { localStorage.setItem("zindryx-theme", value); } catch (e) { memoryTheme = value; }
+    var start = get(); if (start !== "light" && start !== "dark") start = "system";
+    apply(start, false);
+    document.querySelectorAll(".seg button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.mode, true); }); });
+    if (mq && mq.addEventListener) mq.addEventListener("change", function () { if (root.getAttribute("data-mode") === "system") apply("system", false); });
+
+    var openBtn = document.getElementById("menu-open"), drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+    function toggle(open) {
+      root.classList.toggle("menu-open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      drawer.setAttribute("aria-hidden", String(!open));
     }
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      document.getElementById("theme-light-btn").classList.toggle("active", theme === "light");
-      document.getElementById("theme-dark-btn").classList.toggle("active", theme === "dark");
-      setStoredTheme(theme);
-    }
-    var systemTheme = "light";
-    applyTheme(getStoredTheme() || systemTheme);
-    document.getElementById("theme-light-btn").addEventListener("click", function () { applyTheme("light"); });
-    document.getElementById("theme-dark-btn").addEventListener("click", function () { applyTheme("dark"); });
+    openBtn.addEventListener("click", function () { toggle(true); });
+    scrim.addEventListener("click", function () { toggle(false); });
+    drawer.addEventListener("click", function (e) { if (e.target.closest("a")) toggle(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
   })();
 </script>
 
 <script type="module">
-  // ============================================================
-  // CONFIG — TODO: paste your real Firebase client config here.
-  // This object is safe to expose publicly (it's an identifier,
-  // not a secret) — see SETUP.md Section 4. Do NOT put an Admin
-  // SDK service account key anywhere near this file or the repo.
-  // ============================================================
   const firebaseConfig = {
     apiKey: "AIzaSyCNSBIH65aJRhW9g90nKU58xd2HsvUnIEo",
     authDomain: "my-jamb-app.firebaseapp.com",
@@ -496,13 +536,8 @@
   const SITE = "https://linking.chadivavirtuals.name.ng";
   const DOWNLOAD_URL = SITE + "/zindryx_join";
   const DOCS_URL = SITE + "/docs";
-  // Codes made by the app are 7 chars, a-z and 0-9. Anything else can't exist, so
-  // we call it invalid without bothering Firestore.
   const CODE_PATTERN = /^[a-z0-9]{7}$/;
-  const DEBUG = new URLSearchParams(location.search).has("debug");
 
-  // Firebase loads only when there's a code to check, so the landing page and the
-  // "No code detected" sheet work even if the Firebase CDN is slow or blocked.
   const FB = "https://www.gstatic.com/firebasejs/10.13.0/";
   let db, auth, collectionGroup, collection, query, where, limit, getDocs, getDoc, doc,
       runTransaction, arrayUnion, serverTimestamp, onAuthStateChanged,
@@ -530,7 +565,6 @@
     views.forEach(v => $("view-" + v).classList.toggle("hidden", v !== name));
   }
 
-  // ---------- open the app (Android intent, falls back to the download page) ----------
   function openApp() {
     if (/android/i.test(navigator.userAgent)) {
       const fb = encodeURIComponent(DOWNLOAD_URL);
@@ -542,7 +576,6 @@
   }
   $("open-app-landing").addEventListener("click", (e) => { e.preventDefault(); openApp(); });
 
-  // ---------- bottom sheet ----------
   function openSheet(title, text, btnLabel) {
     $("sheet-title").textContent = title;
     $("sheet-text").textContent = text;
@@ -561,8 +594,6 @@
   $("sheet-backdrop").addEventListener("click", closeSheet);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
-  // ---------- code helpers ----------
-  // Accepts a bare code or a pasted full link (?code=xxxx).
   function normalizeCode(raw) {
     let c = (raw || "").trim();
     try { const u = new URL(c); c = u.searchParams.get("code") || c; } catch (e) {}
@@ -600,9 +631,6 @@
     return "Expires in " + days + " day" + (days === 1 ? "" : "s");
   }
 
-  // One place for every failure screen, so the wording stays consistent:
-  //   invalid  = no such code      expired = past expiry
-  //   revoked  = admin cancelled   error   = we couldn't check (network / config)
   function showProblem(kind, detail) {
     const copy = {
       invalid: ["Invalid code", "We couldn't find an invite with this code.", "Check the code and try again."],
@@ -614,24 +642,14 @@
     $("invalid-reason").textContent = copy[1];
     $("invalid-hint").textContent = copy[2];
     $("retry-btn").classList.toggle("hidden", kind !== "error");
-    const old = $("debug-line"); if (old) old.remove();
-    if (DEBUG && detail) {
-      const p = document.createElement("p");
-      p.id = "debug-line";
-      p.style.cssText = "font-size:11px;color:var(--danger);margin:12px 0 0;word-break:break-all;";
-      p.textContent = detail;
-      $("invalid-hint").insertAdjacentElement("afterend", p);
-    }
     show("invalid");
   }
   $("retry-btn").addEventListener("click", () => location.reload());
 
-  // ---------- boot ----------
   const code = getCode();
   let inviteDoc = null; // { ref, data, groupRef }
 
   if (!code) {
-    // No code in the URL: show the normal landing page and a sheet explaining why.
     console.warn("No code detected. Expected a code, e.g. " + SITE + "/?code=abc1234");
     show("landing");
     openSheet(
@@ -651,8 +669,6 @@
 
   async function loadInvite(user) {
     try {
-      // Invite docs live at group_chats/{groupId}/invites/{code} and also store
-      // `code`, so a collection-group query finds them without knowing the group.
       const q = query(collectionGroup(db, "invites"), where("code", "==", code), limit(1));
       const snap = await getDocs(q);
 
@@ -663,7 +679,6 @@
       const groupRef = inviteSnap.ref.parent.parent;
       inviteDoc = { ref: inviteSnap.ref, data: invite, groupRef };
 
-      // Same rule the app uses: revoked, or expiresAt in the past.
       if (invite.revoked) { showProblem("revoked"); return; }
       if (invite.expiresAt && invite.expiresAt.toDate() < new Date()) { showProblem("expired"); return; }
 
@@ -699,9 +714,6 @@
       $("join-btn").onclick = () => joinGroup(user, groupRef, groupName);
 
     } catch (e) {
-      // permission-denied  -> Firestore rules block reading invites
-      // failed-precondition -> collection-group index missing (message has a create link)
-      // unavailable         -> offline
       console.error("Invite lookup failed:", e.code, e.message);
       showProblem("error", (e.code || "") + ": " + (e.message || e));
     }
@@ -725,7 +737,6 @@
         errorEl.textContent = "Please verify your email before continuing.";
         errorEl.classList.remove("hidden");
       }
-      // onAuthStateChanged re-runs loadInvite automatically.
     } catch (e) {
       const messages = {
         "auth/invalid-email": "Invalid email format.",

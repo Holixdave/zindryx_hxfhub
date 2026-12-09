@@ -157,14 +157,12 @@
 </head>
 <body>
     <div id="game-container">
-        <!-- HUD -->
-        <div id="hud" class="hidden">
+                <div id="hud" class="hidden">
             <div class="hud-item" id="score-display">SCORE: 0</div>
             <div class="hud-item" id="speed-display">0 KM/H</div>
         </div>
 
-        <!-- Touch Controls -->
-        <div id="controls-overlay" class="hidden">
+                <div id="controls-overlay" class="hidden">
             <div style="display: flex; gap: 10px;">
                 <div class="control-btn" id="btn-left">◀</div>
                 <div class="control-btn" id="btn-right">▶</div>
@@ -175,8 +173,7 @@
             </div>
         </div>
 
-        <!-- Main Menu -->
-        <div id="main-menu" class="screen">
+                <div id="main-menu" class="screen">
             <h1>Turbo Drift</h1>
             <p class="subtitle">Next-Gen Arcade Racing</p>
             <div class="btn-group">
@@ -185,8 +182,7 @@
             </div>
         </div>
 
-        <!-- Mode Select -->
-        <div id="mode-screen" class="screen hidden">
+                <div id="mode-screen" class="screen hidden">
             <h1>Select Mode</h1>
             <p class="subtitle">Choose your racing challenge</p>
             <div style="width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: center;">
@@ -209,8 +205,7 @@
             </div>
         </div>
 
-        <!-- Garage Screen -->
-        <div id="garage-screen" class="screen hidden">
+                <div id="garage-screen" class="screen hidden">
             <h1>Garage</h1>
             <p class="subtitle">Select your supercar</p>
             <div style="display: flex; gap: 10px; margin-bottom: 20px;">
@@ -228,8 +223,7 @@
             </div>
         </div>
 
-        <!-- Game Over Screen -->
-        <div id="gameover-screen" class="screen hidden">
+                <div id="gameover-screen" class="screen hidden">
             <h1 style="color: #ef4444; -webkit-text-fill-color: #ef4444;">Wrecked</h1>
             <p class="subtitle" id="final-stats">Score: 0</p>
             <div class="btn-group">
@@ -238,8 +232,7 @@
             </div>
         </div>
 
-        <!-- Canvas -->
-        <canvas id="gameCanvas"></canvas>
+                <canvas id="gameCanvas"></canvas>
     </div>
 
     <script>
@@ -274,7 +267,6 @@
         let particles = [];
         let keys = { left: false, right: false, accel: false, brake: false };
 
-        // UI navigation
         function showMenu() {
             document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
             document.getElementById('main-menu').classList.remove('hidden');
@@ -321,7 +313,6 @@
             player.y = canvas.height - 150;
         }
 
-        // Input handlers
         window.addEventListener('keydown', e => {
             if(e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
             if(e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
@@ -336,7 +327,6 @@
             if(e.key === 'ArrowDown' || e.key === 's') keys.brake = false;
         });
 
-        // Touch buttons
         const bindTouch = (id, keyName) => {
             const el = document.getElementById(id);
             if(!el) return;
@@ -369,7 +359,6 @@
         function update() {
             if(gameState !== 'PLAYING') return;
 
-            // Speed handling
             if(keys.accel) speed = Math.min(maxSpeed, speed + 0.2);
             else if(keys.brake) speed = Math.max(3, speed - 0.4);
             else {
@@ -379,7 +368,6 @@
 
             roadOffset = (roadOffset + speed) % 40;
 
-            // Steering
             const steerSpeed = 6;
             const roadLeft = canvas.width * 0.15;
             const roadRight = canvas.width * 0.85;
@@ -390,13 +378,11 @@
             if(player.x < roadLeft + 10) player.x = roadLeft + 10;
             if(player.x > roadRight - player.width - 10) player.x = roadRight - player.width - 10;
 
-            // Traffic update
             spawnTraffic();
             for(let i = traffic.length - 1; i >= 0; i--) {
                 let t = traffic[i];
                 t.y += speed - t.speed + 2;
 
-                // Collision detection
                 if(
                     player.x < t.x + t.width &&
                     player.x + player.width > t.x &&
@@ -424,12 +410,10 @@
             ctx.roundRect(x, y, w, h, 10);
             ctx.fill();
 
-            // Windshield
             ctx.fillStyle = '#111';
             ctx.fillRect(x + 6, y + 18, w - 12, 18);
             ctx.fillRect(x + 6, y + h - 22, w - 12, 12);
 
-            // Headlights
             ctx.fillStyle = '#fff';
             ctx.fillRect(x + 4, y + 2, 8, 4);
             ctx.fillRect(x + w - 12, y + 2, 8, 4);
@@ -440,7 +424,6 @@
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Road background
             const roadLeft = canvas.width * 0.15;
             const roadRight = canvas.width * 0.85;
 
@@ -450,12 +433,10 @@
             ctx.fillStyle = '#334155';
             ctx.fillRect(roadLeft, 0, roadRight - roadLeft, canvas.height);
 
-            // Road shoulders & curb stripes
             ctx.fillStyle = '#ef4444';
             ctx.fillRect(roadLeft - 10, 0, 10, canvas.height);
             ctx.fillRect(roadRight, 0, 10, canvas.height);
 
-            // Lane dividers
             ctx.strokeStyle = '#94a3b8';
             ctx.lineWidth = 4;
             ctx.setLineDash([30, 30]);
@@ -470,10 +451,8 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Draw Traffic
             traffic.forEach(t => drawCar(t.x, t.y, t.width, t.height, t.color));
 
-            // Draw Player
             if(gameState === 'PLAYING') {
                 drawCar(player.x, player.y, player.width, player.height, player.color);
             }

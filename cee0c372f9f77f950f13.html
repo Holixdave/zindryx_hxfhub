@@ -1,13 +1,10 @@
 <div class="phone-wrapper">
 <div class="phone-frame">
-<!-- Speaker & Camera Dynamic Island -->
 <div class="phone-island">
 <div class="camera-lens"></div>
 </div>
 
-<!-- Screen Content -->
 <div class="phone-screen">
-<!-- Status Bar -->
 <div class="status-bar">
 <span>09:41</span>
 <div class="status-icons">
@@ -16,23 +13,19 @@
 </div>
 </div>
 
-<!-- App Header -->
 <div class="app-header">
 <div class="badge-mode">ORAL EXAM MODE • VOICE NAV</div>
 <div class="subject-title">Mathematics • Question 3 of 10</div>
 </div>
 
-<!-- Progress Indicator -->
 <div class="progress-bar">
 <div class="progress-fill" style="width: 30%;"></div>
 </div>
 
-<!-- Question Card -->
 <div class="question-card">
 <div class="q-label">QUESTION</div>
 <div class="q-text" id="qText">If a triangle has angles of 40° and 70°, what is the third angle?</div>
 
-<!-- Animated Audio Wave -->
 <div class="wave-container" id="waveBox">
 <div class="bar"></div>
 <div class="bar"></div>
@@ -44,7 +37,6 @@
 <div class="status-indicator" id="statusMsg">Tap mic to begin • Say "repeat" to hear again</div>
 </div>
 
-<!-- Options Display -->
 <div class="options-box">
 <div class="opt-row" id="optA"><span>A</span> 50°</div>
 <div class="opt-row" id="optB"><span>B</span> 60°</div>
@@ -52,7 +44,6 @@
 <div class="opt-row" id="optD"><span>D</span> 80°</div>
 </div>
 
-<!-- Voice Command Guide -->
 <div class="voice-guide">
 <div class="guide-item">🔊 Say "repeat"</div>
 <div class="guide-item">➡️ Say "next"</div>
@@ -60,14 +51,12 @@
 <div class="guide-item">✅ Say "submit"</div>
 </div>
 
-<!-- Simulated Speech Input Drawer -->
 <div class="oral-footer">
 <div class="simulate-controls" id="simControls">
 <button class="chip-btn" onclick="submitAnswer(false)">Say "50"</button>
 <button class="chip-btn correct-chip" onclick="submitAnswer(true)">Say "70"</button>
 </div>
 
-<!-- Main Mic Action Button -->
 <button class="mic-button" id="micBtn" onclick="toggleVoice()">
 <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
@@ -562,11 +551,9 @@ speakText('Voice commands enabled. Say next, previous, submit, or repeat.');
 }
 
 function handleVoiceCommand(transcript) {
-console.log('Heard:', transcript);
 const status = document.getElementById('statusMsg');
 const micSubtext = document.getElementById('micSubtext');
 
-// Clear previous feedback
 status.textContent = '';
 micSubtext.textContent = 'Processing...';
 
@@ -585,7 +572,6 @@ setTimeout(loadPreviousQuestion, 800);
 } else if (transcript.includes('submit') || transcript.includes('lock in') || transcript.includes('answer')) {
 playCommandChime();
 status.textContent = '✅ Submitting answer';
-// Simulate submitting current selection (for demo, we'll just show feedback)
 setTimeout(() => {
 const correctIdx = questions[currentQuestionIndex].correct;
 document.getElementById(`opt${String.fromCharCode(65 + correctIdx)}`).classList.add('correct');
@@ -599,7 +585,6 @@ speakText(questions[currentQuestionIndex].q, () => {
 status.textContent = 'Tap mic or say a command';
 });
 } else {
-// Unrecognized command
 status.textContent = '❓ Try: next, previous, submit, or repeat';
 micSubtext.textContent = 'Say again';
 setTimeout(() => {
@@ -636,25 +621,20 @@ document.getElementById('optB').querySelector('span:last-child').textContent = q
 document.getElementById('optC').querySelector('span:last-child').textContent = q.opts[2];
 document.getElementById('optD').querySelector('span:last-child').textContent = q.opts[3];
 
-// Reset option highlights
 ['A','B','C','D'].forEach(opt => {
 document.getElementById(`opt${opt}`).className = 'opt-row';
 });
 
-// Update progress
 const progressPercent = ((currentQuestionIndex + 1) / totalQuestions) * 100;
 document.querySelector('.progress-fill').style.width = progressPercent + '%';
 
-// Update header
 document.querySelector('.subject-title').textContent = `Mathematics • Question ${currentQuestionIndex + 1} of ${totalQuestions}`;
 
-// Auto-speak new question if voice is active
 if (isListeningForCommands) {
 speakText(q.q);
 }
 }
 
-// Initialize first question on load
 window.onload = () => {
 updateQuestionUI();
 document.getElementById('statusMsg').textContent = 'Tap mic to begin • Say "repeat" to hear again';

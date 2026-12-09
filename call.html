@@ -101,7 +101,7 @@
     border-radius: 6px; padding: 14px; margin-bottom: 16px;
   }
 
-  /* Theme toggle buttons - exact same as docs.html */
+  
   .theme-btn { font-family: var(--font-head); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; }
   .theme-btn.active { background: var(--accent); color: var(--accent-strong); border-color: transparent; }
   .theme-row { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
@@ -155,10 +155,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 
 <script>
-// ============================================================
-// PASTE YOUR FIREBASE CONFIG HERE — must be the SAME Firebase
-// project the phone app uses, or none of this lines up.
-// ============================================================
 const firebaseConfig = {
   apiKey: "AIzaSyCNSBIH65aJRhW9g90nKU58xd2HsvUnIEo",
   authDomain: "my-jamb-app.firebaseapp.com",
@@ -169,9 +165,7 @@ const firebaseConfig = {
   appId: "1:317049651307:web:0bf600cf4435a10a2c712e",
   measurementId: "G-EWP28WNN98"
 };
-// Your notifier server — already filled in from your config file.
 const NOTIFIER_BASE_URL = "https://notifier.chadivavirtuals.name.ng";
-// ============================================================
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
@@ -243,7 +237,6 @@ function log(msg) {
   const t = new Date().toLocaleTimeString();
   logEl.textContent += `[${t}] ${msg}\n`;
   logEl.scrollTop = logEl.scrollHeight;
-  console.log(msg);
 }
 
 function setStatus(state, text) {
@@ -251,7 +244,6 @@ function setStatus(state, text) {
   statusBadge.textContent = text;
 }
 
-// ── Sign in anonymously so Firestore writes have request.auth != null ──────
 auth.signInAnonymously().catch((e) => {
   log("Anonymous auth failed: " + e.message + " — enable Anonymous sign-in in Firebase Auth if your Firestore rules require request.auth.");
 });
@@ -325,7 +317,6 @@ function listenForCandidates(callId) {
     });
 }
 
-// ── Outgoing: web calls the phone ───────────────────────────────────────────
 async function callPhone() {
   const receiverId = receiverIdInput.value.trim();
   if (!receiverId) { alert("Enter the receiver's Firestore uid."); return; }
@@ -394,7 +385,6 @@ async function callPhone() {
   });
 }
 
-// ── Incoming: phone calls the web page ──────────────────────────────────────
 function listenForIncomingCalls() {
   incomingListenerUnsub = db.collection("calls")
     .where("receiverId", "==", myUid)
@@ -479,7 +469,6 @@ hangupBtn.addEventListener("click", async () => {
 
 callBtn.addEventListener("click", callPhone);
 
-// Theme toggle logic - exact same as docs.html
 (function () {
   var lightBtn = document.getElementById("theme-light-btn");
   var darkBtn = document.getElementById("theme-dark-btn");
@@ -503,7 +492,6 @@ callBtn.addEventListener("click", callPhone);
 })();
 </script>
 
-<!-- Theme toggle in footer area -->
 <div style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
   <div class="theme-row"><button class="theme-btn" id="theme-light-btn">Light</button><button class="theme-btn" id="theme-dark-btn">Dark</button></div>
 </div>

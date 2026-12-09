@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zindryx: JAMB &amp; WAEC Study App | Practise Exams Together</title>
-<meta name="description" content="Zindryx is a JAMB and WAEC study app. Practise CBT exams together in real time, ask OOOR (an AI built for studying), and chat safely. Download the Zindryx Android app.">
+<title>Zindryx: JAMB App &amp; CBT Practise App for JAMB and WAEC | Hxf Hub</title>
+<meta name="description" content="Zindryx is a JAMB app and CBT practise app for JAMB and WAEC students, made by Hxf Hub (Chadiva Virtuals). Practise CBT exams together in real time, ask OOOR (an AI built for studying), and chat safely. Download the Zindryx Android app.">
 <link rel="canonical" href="https://linking.chadivavirtuals.name.ng/docs">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="keywords" content="Zindryx, Zindryx app, JAMB app, WAEC app, JAMB CBT practice, synced exam, OOOR AI, Hxf Hub">
+<meta name="keywords" content="Zindryx, Zindryx app, JAMB app, WAEC app, CBT practise app, JAMB CBT practice, synced exam, OOOR AI, Hxf Hub, Chadiva, Chadiva Virtuals">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,14 +58,13 @@
 </script>
 <meta name="theme-color" content="#FAF7F2">
 
-<!-- Site icon: browser tab, bookmarks, home-screen shortcuts and link previews all use these -->
 <link rel="icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
 <link rel="shortcut icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
 <link rel="apple-touch-icon" href="https://linking.chadivavirtuals.name.ng/zindryx-logo.png">
 <meta property="og:site_name" content="Zindryx">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://linking.chadivavirtuals.name.ng/docs">
-<meta property="og:title" content="Zindryx: JAMB &amp; WAEC Study App">
+<meta property="og:title" content="Zindryx: JAMB App &amp; CBT Practise App">
 <meta property="og:description" content="Synced practice exams, an AI built for studying, and private, safe chats for JAMB and WAEC students.">
 <meta property="og:image" content="https://linking.chadivavirtuals.name.ng/zindryx-logo.png">
 <meta name="twitter:card" content="summary">
@@ -76,8 +75,10 @@
     document.documentElement.classList.add("js");
     var stored = null;
     try { stored = localStorage.getItem("zindryx-theme"); } catch (e) {}
-    var theme = stored || ("light");
+    var mode = (stored === "light" || stored === "dark" || stored === "system") ? stored : "system";
+    var theme = mode === "system" ? (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : mode;
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-mode", mode);
   })();
 </script>
 
@@ -94,11 +95,13 @@
     --font-body: 'Lora', serif;
   }
   [data-theme="light"] {
+    --btn-bg: #111111; --btn-fg: #FFFFFF;
     --bg: #FAF7F2; --surface: #FFFFFF; --surface-2: #FDFBF8; --border: #ECE4D8;
     --text: #1A0033; --text-secondary: #5C5468; --text-muted: #8B8494;
     --ok: #2E7D32; --ok-bg: #E8F5E9;
   }
   [data-theme="dark"] {
+    --btn-bg: #FFFFFF; --btn-fg: #111111;
     --bg: #131019; --surface: #1C1C1E; --surface-2: #1A1A24; --border: #2E2A38;
     --text: #F2EEFA; --text-secondary: #B8B0C6; --text-muted: #837C90;
     --ok: #6FCF73; --ok-bg: #16281A;
@@ -110,9 +113,9 @@
   img { max-width: 100%; }
   .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-  /* ---------- top bar ---------- */
-  .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--border); }
-  .topbar .container { display: flex; align-items: center; gap: 18px; height: 60px; }
+  
+  .topbar { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .topbar .container { display: flex; align-items: center; gap: 14px; height: 60px; }
   .brand { font-family: var(--font-head); font-weight: 700; font-size: 20px; letter-spacing: 0.02em; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .brand img { width: 26px; height: 26px; }
   .topnav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
@@ -121,19 +124,49 @@
   .topnav a:hover, .topnav a.active { color: var(--text); background: var(--surface); }
   .topnav a.active { box-shadow: inset 0 0 0 1px var(--border); }
   .top-dl { flex-shrink: 0; }
-  @media (max-width: 720px) { .topnav { display: none; } .top-dl { margin-left: auto; } }
+  .menu-btn { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0; }
+  .menu-btn svg, .seg button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ---------- buttons ---------- */
-  .btn { display: inline-block; font-family: var(--font-head); font-size: 14.5px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 22px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: var(--accent); color: var(--accent-strong); }
+  
+  .seg { position: relative; display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; flex-shrink: 0; }
+  .seg button { position: relative; z-index: 1; width: 34px; height: 30px; border: 0; background: transparent; color: var(--text-muted); border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color .2s; }
+  .seg button[aria-pressed="true"] { color: var(--text); }
+  .seg .thumb { position: absolute; z-index: 0; top: 3px; left: 3px; width: 34px; height: 30px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border), 0 1px 3px rgba(0,0,0,.12); transition: transform .25s cubic-bezier(.4,0,.2,1); }
+  .seg[data-mode="light"] .thumb { transform: translateX(36px); }
+  .seg[data-mode="dark"] .thumb { transform: translateX(72px); }
+  .seg button:focus-visible, .menu-btn:focus-visible, .drawer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  
+  .scrim { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .drawer { position: fixed; z-index: 60; top: 0; bottom: 0; left: 0; width: min(86vw, 340px); background: var(--bg); border-right: 1px solid var(--border); transform: translateX(-102%); transition: transform .28s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; padding: 16px 16px 24px; overflow-y: auto; }
+  .menu-open .drawer { transform: none; box-shadow: 8px 0 32px rgba(0,0,0,.25); }
+  .menu-open .scrim { opacity: 1; pointer-events: auto; }
+  .menu-open body { overflow: hidden; }
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .drawer nav { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+  .drawer nav a { font-family: var(--font-head); font-size: 16px; font-weight: 500; color: var(--text); text-decoration: none; padding: 13px 14px; border-radius: 12px; }
+  .drawer nav a:hover, .drawer nav a.active { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+  .drawer .btn { margin-top: auto; }
+  .drawer-label { font-family: var(--font-head); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px 4px; }
+  @media (max-width: 720px) {
+    .topnav, .topbar .seg { display: none; }
+    .top-dl { margin-left: auto; }
+    .menu-btn { display: flex; order: -1; }
+  }
+
+  
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-head); font-size: 14.5px; font-weight: 600; text-decoration: none; text-align: center; padding: 12px 22px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; background: var(--btn-bg); color: var(--btn-fg); }
+  .dl-ico { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.sm .dl-ico { width: 16px; height: 16px; }
   .btn:active { opacity: 0.85; }
   .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
   .btn.sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
   .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
   .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  /* ---------- sections ---------- */
+  
   section { padding: 64px 0; border-top: 1px solid var(--border); }
-  section.hero { border-top: none; padding: 52px 0 56px; }
+  section.hero { border-top: none; padding: 52px 0 56px; background: radial-gradient(ellipse 70% 60% at 85% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
   .eyebrow { font-family: var(--font-head); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
   h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0; }
   h1 { font-size: clamp(32px, 5.2vw, 52px); line-height: 1.12; letter-spacing: -0.01em; }
@@ -143,6 +176,8 @@
   .lead { font-size: 17.5px; line-height: 1.7; max-width: 60ch; }
   .muted { color: var(--text-muted); font-size: 13.5px; }
 
+  .card { transition: transform .2s, border-color .2s; }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
   .grid { display: grid; gap: 14px; }
   .grid.two { grid-template-columns: repeat(2, 1fr); }
@@ -153,7 +188,7 @@
 
   .ico { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
 
-  /* ---------- hero ---------- */
+  
   .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
   @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
   .hero h1 em { font-style: normal; color: var(--accent); }
@@ -163,7 +198,7 @@
   .stat b { display: block; font-family: var(--font-head); font-size: 17px; font-weight: 600; }
   .stat span { font-size: 12.5px; color: var(--text-muted); }
 
-  /* ---------- changelog ---------- */
+  
   .release { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px; }
   .release-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
   .release-top h3 { margin: 0; font-size: 17px; }
@@ -173,7 +208,7 @@
   .release li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
   .release li b { color: var(--text); font-weight: 500; }
 
-  /* ---------- story ---------- */
+  
   .story { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; }
   @media (max-width: 860px) { .story { grid-template-columns: 1fr; gap: 20px; } }
   .timeline { position: relative; padding-left: 22px; }
@@ -185,7 +220,7 @@
   .callout { border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--surface); border-radius: 10px; padding: 14px 16px; margin-top: 18px; }
   .callout p { font-size: 14.5px; margin: 0; }
 
-  /* ---------- feature rows ---------- */
+  
   .feature { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; padding: 28px 0; }
   .feature.flip { grid-template-columns: 300px 1fr; }
   .feature.flip .f-text { order: 2; }
@@ -197,7 +232,7 @@
   .f-text li { position: relative; padding-left: 24px; margin-bottom: 9px; font-size: 15px; color: var(--text-secondary); }
   .f-text li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translateY(-3px); }
 
-  /* ---------- phone mockups ---------- */
+  
   .phone { width: 260px; margin: 0 auto; background: #0b0b0d; border-radius: 34px; padding: 8px; box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
   .screen { background: var(--surface); border-radius: 26px; overflow: hidden; min-height: 440px; display: flex; flex-direction: column; font-family: var(--font-body); }
   .s-bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
@@ -227,8 +262,7 @@
   .note-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-family: var(--font-head); font-weight: 600; color: var(--ok); background: var(--ok-bg); padding: 4px 9px; border-radius: 20px; }
   .caption { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 12px; font-style: italic; }
 
-
-  /* ---------- real screenshots ---------- */
+  
   .phone.shot .screen { min-height: 0; display: block; background: var(--surface-2); }
   .phone.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; }
   .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; scrollbar-width: thin; }
@@ -240,11 +274,11 @@
   .shots figcaption span { font-size: 13px; line-height: 1.5; color: var(--text-muted); display: block; }
   .shots figcaption span.step-n { font-family: var(--font-head); font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
 
-  /* ---------- safety / small cards ---------- */
+  
   .mini { display: flex; gap: 14px; align-items: flex-start; }
   .mini .ico { margin: 0; flex-shrink: 0; }
 
-  /* ---------- FAQ ---------- */
+  
   .faq-item { border-top: 1px solid var(--border); }
   .faq-item:last-child { border-bottom: 1px solid var(--border); }
   .faq-item summary { font-family: var(--font-head); font-size: 15px; font-weight: 600; cursor: pointer; padding: 16px 0; list-style: none; }
@@ -253,7 +287,7 @@
   .faq-item[open] summary::after { content: '–'; }
   .faq-item p { padding-bottom: 14px; font-size: 15px; }
 
-  /* ---------- cta + footer ---------- */
+  
   .cta { text-align: center; }
   .cta .card { padding: 44px 24px; }
   .cta p { max-width: 52ch; margin: 0 auto 22px; }
@@ -268,7 +302,7 @@
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--accent-strong); color: #fff; font-family: var(--font-head); font-size: 13px; padding: 10px 18px; border-radius: 10px; opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; }
 
-  /* ---------- scroll reveal (only when JS is on) ---------- */
+  
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -276,9 +310,7 @@
     .js .reveal { opacity: 1; transform: none; transition: none; }
   }
 
-  /* ============================================================
-     Phone frame — iOS-style shell wrapping the chat demo
-     ============================================================ */
+  
   .phone-frame {
     width: 260px;
     margin: 14px auto 4px;
@@ -294,10 +326,7 @@
     position: relative;
   }
 
-  /* ============================================================
-     Demo carousel — horizontal scroll-snap of phone-frame demos,
-     with a draggable bar (like a scrollbar) and shift+wheel support.
-     ============================================================ */
+  
   .demo-carousel { margin: 14px 0 4px; }
   .demo-track {
     display: flex;
@@ -429,10 +458,7 @@
   .demo-row.out { justify-content: flex-end; }
   .demo-row.show { opacity: 1; transform: translateY(0); }
 
-  /* System message cards inside the demo phone — mirror InviteSharedCard
-     and GroupWelcomeCard from the app exactly (same hex values), always
-     dark regardless of site theme since they sit on the phone's own
-     dark chat wallpaper, same as the message bubbles above. */
+  
   .sys-card {
     width: 100%;
     background: #1E1E1E;
@@ -519,31 +545,42 @@
 
 <header class="topbar">
   <div class="container">
+    <button class="menu-btn" id="menu-open" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="brand" href="#top"><img src="https://linking.chadivavirtuals.name.ng/zindryx-logo.png" alt="" aria-hidden="true">ZINDRYX</a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#whats-new">What's new</a>
-      <a href="#story">Our story</a>
-      <a href="#features">Features</a>
-      <a href="#safety">Safety</a>
-      <a href="#demos">See it work</a>
-      <a href="#faq">FAQ</a>
-      <a href="#support">Support</a>
-    </nav>
-    <a class="btn sm top-dl" href="/zindryx_join">Download</a>
+    <nav class="topnav" aria-label="Sections"><a href="#whats-new">What's new</a><a href="#story">Our story</a><a href="#features">Features</a><a href="#safety">Safety</a><a href="#demos">See it work</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+    <div class="seg" role="group" aria-label="Theme" data-mode="system"><span class="thumb"></span>
+        <button type="button" data-mode="system" aria-label="System theme" title="System"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button type="button" data-mode="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    <a class="btn sm top-dl" href="/zindryx_join"><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download</a>
   </div>
 </header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top">
+    <a class="brand" href="#top" data-close><img src="https://linking.chadivavirtuals.name.ng/zindryx-logo.png" alt="" aria-hidden="true">ZINDRYX</a>
+    <div class="seg" role="group" aria-label="Theme" data-mode="system"><span class="thumb"></span>
+        <button type="button" data-mode="system" aria-label="System theme" title="System"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button type="button" data-mode="light" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+  </div>
+  <p class="drawer-label">Jump to</p>
+  <nav aria-label="Sections" data-drawer-nav><a href="#whats-new">What's new</a><a href="#story">Our story</a><a href="#features">Features</a><a href="#safety">Safety</a><a href="#demos">See it work</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+  <a class="btn" href="/zindryx_join"><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download for Android</a>
+</aside>
 
 <main id="top">
 
-<!-- ============================ HERO ============================ -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow">For JAMB and WAEC students</p>
+      <p class="eyebrow">JAMB App &middot; CBT Practise App &middot; For JAMB and WAEC students</p>
       <h1>Study together, <em>not alone.</em></h1>
       <p class="lead">Zindryx is a study app where you practise exams in real time with other students, ask an AI built for studying, and chat in a space designed to keep you safe.</p>
       <div class="btn-row">
-        <a class="btn" href="/zindryx_join">Download for Android</a>
+        <a class="btn" href="/zindryx_join"><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download for Android</a>
         <a class="btn ghost" href="#" aria-disabled="true" title="Coming soon">Google Play: coming soon</a>
       </div>
       <div class="stats">
@@ -559,27 +596,23 @@
   </div>
 </section>
 
-<!-- ============================ WHAT'S NEW ============================ -->
 <section id="whats-new">
   <div class="container">
     <p class="eyebrow">What's new</p>
     <h2>Latest updates</h2>
     <p class="lead">Current app version: <b id="live-version">1.1.6</b>. <span id="live-date"></span> Every version is listed on the <a href="/zindryx_join">download page</a>.</p>
 
-    <!-- To add a release: copy one <article class="release"> block, put it on top, edit the text. -->
-    <article class="release reveal">
+        <article class="release reveal">
       <div class="release-top"><h3>Version 1.1.6</h3><span class="tag">Current build</span></div>
       <ul>
         <li><b>Invite links.</b> Groups are now joined by invite link. Admins set an expiry and choose whether new members can see earlier messages. Admins can revoke a link at any time.</li>
         <li><b>Locked groups.</b> Turn on a lock and new people wait for admin approval before joining.</li>
         <li><b>Privacy controls.</b> Choose who can add you to groups and who can call you. You can set either to nobody.</li>
-        <li><b>Change log notes:</b> detailed notes for this version are coming soon.</li>
       </ul>
     </article>
   </div>
 </section>
 
-<!-- ============================ INVITE LINKS (kept near the top so it is easy to find) ============================ -->
 <section id="invites">
   <div class="container">
     <p class="eyebrow">Invite links</p>
@@ -606,7 +639,6 @@
   </div>
 </section>
 
-<!-- ============================ STORY ============================ -->
 <section id="story">
   <div class="container">
     <p class="eyebrow">Our story</p>
@@ -630,17 +662,15 @@
   </div>
 </section>
 
-<!-- ============================ FEATURES ============================ -->
 <section id="features">
   <div class="container">
     <p class="eyebrow">Features</p>
     <h2>Everything you need to prepare</h2>
-    <p class="lead">Three big ideas sit at the centre of Zindryx. Around them are the tools that make studying easier.</p>
+    <p class="lead">Practise together, ask an AI built for studying, and chat safely, with study tools around them.</p>
 
-    <!-- Pillar 1 -->
-    <div class="feature reveal">
+        <div class="feature reveal">
       <div class="f-text">
-        <p class="eyebrow">Pillar 1</p>
+        <p class="eyebrow">Synced exams</p>
         <h2>Synced CBT exams</h2>
         <p>Studying and answering questions alone can leave you behind. So Zindryx has a synced exam system: several students practise the same questions together, in real time, in one practice room.</p>
         <ul>
@@ -669,10 +699,9 @@
       <figure><div class="phone shot"><div class="screen"><img src="/img/synced-host-controls.webp" width="540" height="1080" alt="People tab in a synced exam showing host controls: mute voice, drop from exam and report" loading="lazy" decoding="async" ></div></div><figcaption><span class="step-n">8</span><b>Stay in control</b><span>The host can mute voice, drop someone from the exam, or report them.</span></figcaption></figure>
     </div>
 
-    <!-- Pillar 2 -->
-    <div class="feature flip reveal">
+        <div class="feature flip reveal">
       <div class="f-text">
-        <p class="eyebrow">Pillar 2</p>
+        <p class="eyebrow">Study AI</p>
         <h2>OOOR: Out Of Ordinary Response</h2>
         <p>OOOR isn't one model. It combines several large language models working together to give you the best result in the most efficient way. It goes far beyond exam schemes.</p>
         <ul>
@@ -687,10 +716,9 @@
       </div>
     </div>
 
-    <!-- Pillar 3 -->
-    <div class="feature reveal">
+        <div class="feature reveal">
       <div class="f-text">
-        <p class="eyebrow">Pillar 3</p>
+        <p class="eyebrow">Private chat</p>
         <h2>Chat that respects you</h2>
         <p>Chat works the way real-time messaging apps do, with privacy built in. You decide who can reach you.</p>
         <ul>
@@ -715,8 +743,7 @@
       <figure><div class="phone shot"><div class="screen"><img src="/img/app-leaderboard.webp" width="540" height="1079" loading="lazy" alt="Zindryx leaderboard"></div></div><figcaption><b>Leaderboard</b><span>See where you rank.</span></figcaption></figure>
     </div>
 
-    <!-- Everything else -->
-    <h3 style="margin:30px 0 14px;font-size:20px;">And more</h3>
+        <h3 style="margin:30px 0 14px;font-size:20px;">And more</h3>
     <div class="grid three">
       <div class="card reveal"><div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></div><h3>Offline mode</h3><p>Download questions ahead of time to save data, then practise on the go with no internet.</p></div>
       <div class="card reveal"><div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><h3>Study notes</h3><p>Keep a notebook of formulas and key points. OOOR can save to it and edit your notes for you.</p></div>
@@ -730,7 +757,6 @@
   </div>
 </section>
 
-<!-- ============================ SAFETY ============================ -->
 <section id="safety">
   <div class="container">
     <p class="eyebrow">Safety and privacy</p>
@@ -774,18 +800,16 @@
   </div>
 </section>
 
-<!-- ============================ DEMOS ============================ -->
 <section id="demos">
   <div class="container">
     <p class="eyebrow">See it work</p>
     <h2>Interactive demos</h2>
-    <p class="lead">Drag the bar below, swipe, or hold Shift and scroll to move between demos.</p>
+    <p class="lead">Swipe to move between the demos.</p>
     <div style="max-width:420px;margin:24px auto 0;">
     <div class="demo-carousel">
       <div class="demo-track" id="demo-track">
 
-        <!-- Slide 1: messaging -->
-        <div class="demo-slide" data-slide="messaging">
+                <div class="demo-slide" data-slide="messaging">
           <p class="demo-slide-title">Messaging</p>
           <div class="phone-frame">
             <div class="phone-screen">
@@ -834,8 +858,7 @@
           <p class="demo-slide-caption">Read receipts, typing indicators, and timestamps can each be turned off individually in Privacy settings.</p>
         </div>
 
-        <!-- Slide 2: invite links -->
-        <div class="demo-slide" data-slide="invite">
+                <div class="demo-slide" data-slide="invite">
           <p class="demo-slide-title">Invite links</p>
           <div class="phone-frame">
             <div class="phone-screen">
@@ -887,8 +910,7 @@
           <p class="demo-slide-caption">Every member sees the same card — tap Copy or Open right from the message, no need to reopen the invite screen.</p>
         </div>
 
-        <!-- Slide 3: group welcomes -->
-        <div class="demo-slide" data-slide="welcome">
+                <div class="demo-slide" data-slide="welcome">
           <p class="demo-slide-title">Group welcomes</p>
           <div class="phone-frame">
             <div class="phone-screen">
@@ -941,7 +963,6 @@
   </div>
 </section>
 
-<!-- ============================ FAQ ============================ -->
 <section id="faq">
   <div class="container" style="max-width:760px;">
     <p class="eyebrow">FAQ</p>
@@ -961,7 +982,6 @@
   </div>
 </section>
 
-<!-- ============================ SUPPORT ============================ -->
 <section id="support">
   <div class="container">
     <p class="eyebrow">Support</p>
@@ -974,14 +994,13 @@
   </div>
 </section>
 
-<!-- ============================ CTA ============================ -->
 <section class="cta">
   <div class="container">
     <div class="card reveal">
       <h2>Ready to study together?</h2>
       <p>Download Zindryx and join a practice room today.</p>
       <div class="btn-row">
-        <a class="btn" href="/zindryx_join">Download for Android</a>
+        <a class="btn" href="/zindryx_join"><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download for Android</a>
         <a class="btn ghost" href="#" id="open-app-btn">Open in app</a>
       </div>
     </div>
@@ -992,40 +1011,56 @@
 
 <div style="max-width:960px;margin:0 auto;padding:8px 20px 28px">
   <h3 style="font-size:18px">Join the community</h3>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><a href="https://chat.whatsapp.com/DsaqHaCM2Zc9n6QEQnRcVg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/whatsapp" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">WhatsApp group</a><a href="https://www.facebook.com/profile.php?id=61585533073525" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/facebook" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Facebook</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><a href="https://chat.whatsapp.com/DsaqHaCM2Zc9n6QEQnRcVg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/whatsapp" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">WhatsApp group</a><a href="https://www.facebook.com/profile.php?id=61585533073525" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/facebook" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Facebook</a></div>
   <h3 style="font-size:18px;margin-top:20px">Built with</h3>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><span style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/firebase" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Firebase</span><span style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/kotlin" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Kotlin</span><span style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/render" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Render</span><a href="https://github.com/Holixdave/zindryx_hxfhub" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;color:#1A0033;border:1px solid #ECE4D8;font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/github" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">GitHub</a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><span style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/firebase" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Firebase</span><span style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/kotlin" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Kotlin</span><span style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/render" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">Render</span><a href="https://github.com/Holixdave/zindryx_hxfhub" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 13px Poppins,sans-serif;text-decoration:none"><img src="https://cdn.simpleicons.org/github" width="18" height="18" alt="" style="vertical-align:middle;margin-right:7px">GitHub</a></div>
 </div>
 
 <footer class="footer">
   <div class="container">
-    <div>Zindryx by Hxf Hub</div>
+    <div>Zindryx: JAMB app and CBT practise app by Hxf Hub &middot; Chadiva Virtuals</div>
     <div class="links"><a href="/ooor_web">OOOR AI</a><a href="/zindryx_join">Download</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:support@hxfhub.com">Support</a></div>
     <p style="font-size:12.5px;margin-top:10px">Messages and group data are stored on Google Firebase Firestore.</p>
-    <div class="theme-row"><button class="theme-btn" id="theme-light-btn">Light</button><button class="theme-btn" id="theme-dark-btn">Dark</button></div>
   </div>
 </footer>
 
 <div class="toast" id="toast">Opening in Zindryx…</div>
 
 <script>
-  // ---------- theme ----------
   (function () {
-    var memoryTheme = null;
-    function get() { try { return localStorage.getItem("zindryx-theme"); } catch (e) { return memoryTheme; } }
-    function set(v) { try { localStorage.setItem("zindryx-theme", v); } catch (e) { memoryTheme = v; } }
-    function apply(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("theme-light-btn").classList.toggle("active", t === "light");
-      document.getElementById("theme-dark-btn").classList.toggle("active", t === "dark");
-      set(t);
+    var root = document.documentElement, mem = null;
+    var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    function get() { try { return localStorage.getItem("zindryx-theme"); } catch (e) { return mem; } }
+    function set(v) { try { localStorage.setItem("zindryx-theme", v); } catch (e) { mem = v; } }
+    function apply(mode, save) {
+      var theme = mode === "system" ? (mq && mq.matches ? "dark" : "light") : mode;
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-mode", mode);
+      document.querySelectorAll(".seg").forEach(function (g) {
+        g.setAttribute("data-mode", mode);
+        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+      });
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = theme === "dark" ? "#131019" : "#FAF7F2";
+      if (save) set(mode);
     }
-    apply(get() || ("light"));
-    document.getElementById("theme-light-btn").addEventListener("click", function () { apply("light"); });
-    document.getElementById("theme-dark-btn").addEventListener("click", function () { apply("dark"); });
+    var start = get(); if (start !== "light" && start !== "dark") start = "system";
+    apply(start, false);
+    document.querySelectorAll(".seg button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.mode, true); }); });
+    if (mq) (mq.addEventListener ? mq.addEventListener("change", function () { if (root.getAttribute("data-mode") === "system") apply("system", false); }) : null);
+
+    var openBtn = document.getElementById("menu-open"), drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+    function toggle(open) {
+      root.classList.toggle("menu-open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      drawer.setAttribute("aria-hidden", String(!open));
+    }
+    openBtn.addEventListener("click", function () { toggle(true); });
+    scrim.addEventListener("click", function () { toggle(false); });
+    drawer.addEventListener("click", function (e) { if (e.target.closest("a")) toggle(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
+    window.addEventListener("resize", function () { if (innerWidth > 720) toggle(false); });
   })();
 
-  // ---------- scroll reveal + active nav link ----------
   (function () {
     var items = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
@@ -1035,23 +1070,17 @@
     items.forEach(function (el) { io.observe(el); });
 
     var links = {};
-    document.querySelectorAll(".topnav a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    document.querySelectorAll(".topnav a, .drawer nav a").forEach(function (a) { var k = a.getAttribute("href").slice(1); (links[k] = links[k] || []).push(a); });
     var nav = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting && links[e.target.id]) {
-          Object.keys(links).forEach(function (k) { links[k].classList.toggle("active", k === e.target.id); });
+          Object.keys(links).forEach(function (k) { links[k].forEach(function (a) { a.classList.toggle("active", k === e.target.id); }); });
         }
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
     Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) nav.observe(s); });
   })();
 
-  // ============================================================
-  // Demo carousel — 3 phone-frame slides (messaging / invite links /
-  // group welcomes). Each slide's animation only runs while it's
-  // actually visible, driven by IntersectionObserver, so slides you
-  // haven't scrolled to don't burn cycles or fall out of sync.
-  // ============================================================
   (function () {
     const track = document.getElementById("demo-track");
     const slides = Array.from(track.children);
@@ -1060,7 +1089,6 @@
     const slideCount = document.getElementById("demo-slide-count");
     const total = slides.length;
 
-    // ---- per-slide animation controllers ----
     const controllers = {};
 
     controllers.messaging = (function () {
@@ -1155,7 +1183,6 @@
       };
     })();
 
-    // Only the slide mostly in view runs its animation.
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const key = entry.target.dataset.slide;
@@ -1167,7 +1194,6 @@
     }, { root: track, threshold: [0, 0.6, 1] });
     slides.forEach(s => io.observe(s));
 
-    // ---- draggable scrollbar, synced both ways with track scroll ----
     function updateThumb() {
       const thumbWidth = 100 / total;
       const progress = track.scrollLeft / (track.scrollWidth - track.clientWidth || 1);
@@ -1194,8 +1220,6 @@
     window.addEventListener("touchmove", (e) => { if (dragging) scrollToRatio(e.touches[0].clientX); }, { passive: true });
     window.addEventListener("touchend", () => { dragging = false; });
 
-    // Hold Shift + scroll (or just scroll on trackpads that already send
-    // horizontal delta) to move between slides without needing to swipe.
     track.addEventListener("wheel", (e) => {
       if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         track.scrollLeft += (e.shiftKey ? e.deltaY : e.deltaX);
@@ -1206,7 +1230,6 @@
     updateThumb();
   })();
 
-  // ---------- open the app (Android intent link; falls back to the download page) ----------
   (function () {
     var PKG = "com.zindryx.hxfhub";
     var SITE = "https://linking.chadivavirtuals.name.ng";
@@ -1226,7 +1249,6 @@
   })();
 </script>
 
-<!-- Live version chip. The page works without this; it only fills in "Current app version". -->
 <script type="module">
   try {
     const FB = "https://www.gstatic.com/firebasejs/10.13.0/";

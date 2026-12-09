@@ -26,7 +26,6 @@ input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brown);outline-offset:2px}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-/* circle icon button */
 .ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);transition:.15s;flex-shrink:0}
 .ic:hover{border-color:var(--brown);color:var(--brown)}
 .ic:active{transform:scale(.94)}
@@ -109,7 +108,6 @@ button.card:hover{border-color:var(--brown)}
 .drop{position:fixed;inset:0;background:rgba(244,239,230,.92);display:none;align-items:center;justify-content:center;z-index:60;font-family:var(--serif);font-size:24px;border:3px dashed var(--brown);margin:12px;border-radius:24px}
 .drop.on{display:flex}
 
-/* panel + modal */
 .veil{position:fixed;inset:0;background:rgba(43,33,24,.35);display:none;z-index:50;align-items:center;justify-content:center;padding:16px}
 .veil.on{display:flex}
 .pn{background:var(--milk);border:1.5px solid var(--line-strong);border-radius:24px;width:100%;max-width:520px;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -131,7 +129,6 @@ button.card:hover{border-color:var(--brown)}
 .file .nm span{font-size:12px;color:var(--ink-3)}
 .empty{text-align:center;color:var(--ink-2);padding:28px 8px}
 
-/* own loader: two orbiting rings around the O mark */
 .ld{width:44px;height:44px;position:relative;display:inline-block}
 .ld::before,.ld::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
 .ld::before{border-top-color:var(--brown);border-right-color:var(--brown);animation:spin 1s linear infinite}
@@ -259,7 +256,6 @@ button.card:hover{border-color:var(--brown)}
 
 <input type="file" id="picker" multiple hidden>
 
-<!-- account -->
 <div class="veil" id="vAuth"><div class="pn">
   <header><div class="mark" style="width:36px;height:36px;font-size:18px">O</div><h2 id="aTitle">Log in</h2></header>
   <div class="bd">
@@ -273,7 +269,6 @@ button.card:hover{border-color:var(--brown)}
   </div>
 </div></div>
 
-<!-- permissions -->
 <div class="veil" id="vPerm"><div class="pn">
   <header><h2>Permissions</h2><button class="ic sm" data-close aria-label="Close"><svg class="i"><use href="#x"/></svg></button></header>
   <div class="bd">
@@ -284,7 +279,6 @@ button.card:hover{border-color:var(--brown)}
   </div>
 </div></div>
 
-<!-- files -->
 <div class="veil" id="vFiles"><div class="pn wide">
   <header><h2>Server files</h2>
     <button class="ic sm" id="fUp" aria-label="Upload" title="Upload"><svg class="i"><use href="#up"/></svg></button>
@@ -304,7 +298,6 @@ const CFG={API:'https://chadivavirtuals.name.ng',KEY:'ooor_v3',
 const S={idToken:null,refresh:null,exp:0,uid:null,email:'',name:'',api:CFG.API,chats:[],cur:null,busy:false,ctl:null,files:[],
   perm:{upload:true,export:true,print:true,persist:false}};
 
-/* ---------- storage ---------- */
 function load(){try{const d=JSON.parse(localStorage.getItem(CFG.KEY)||'{}');S.refresh=d.refresh||null;S.uid=d.uid||null;S.email=d.email||'';S.name=d.name||'';S.api=d.api||CFG.API;Object.assign(S.perm,d.perm||{})}catch{}}
 function loadChats(){try{const d=JSON.parse(localStorage.getItem(CFG.KEY+':'+S.uid)||'{}');S.chats=d.chats||[];S.cur=d.cur||null}catch{S.chats=[]}}
 function save(){try{localStorage.setItem(CFG.KEY,JSON.stringify({refresh:S.refresh,uid:S.uid,email:S.email,name:S.name,api:S.api,perm:S.perm}));
@@ -312,7 +305,6 @@ function save(){try{localStorage.setItem(CFG.KEY,JSON.stringify({refresh:S.refre
   catch{toast('Storage is full. Export and clear old chats.','err')}}
 const DEV=(()=>{let d=localStorage.getItem('ooor_dev');if(!d){d='web-'+crypto.randomUUID();localStorage.setItem('ooor_dev',d)}return d})();
 
-/* ---------- ui helpers ---------- */
 function toast(m,t='ok'){const e=document.createElement('div');e.className='toast '+t;
   e.innerHTML=ic(t==='ok'?'check':'alert')+'<span></span>';$('span',e).textContent=m;$('#toasts').append(e);setTimeout(()=>e.remove(),4200)}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -322,14 +314,12 @@ $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.veil').classList.remove(
 $$('.veil').forEach(v=>v.addEventListener('mousedown',e=>{if(e.target===v)v.classList.remove('on')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.veil.on').forEach(v=>v.classList.remove('on'))});
 
-/* ---------- permissions ---------- */
 function paintPerm(){$$('.sw').forEach(s=>s.setAttribute('aria-checked',!!S.perm[s.dataset.perm]))}
 $$('.sw').forEach(s=>s.onclick=async()=>{const k=s.dataset.perm;S.perm[k]=!S.perm[k];
   if(k==='persist'&&S.perm[k]){try{const ok=await navigator.storage?.persist?.();if(!ok)toast('Browser declined persistent storage.','err')}catch{}}
   save();paintPerm()});
 function can(k,label){if(S.perm[k])return true;toast(label+' is off. Turn it on in Permissions.','err');open('#vPerm');return false}
 
-/* ---------- api + accounts (Firebase email/password, same accounts as the app) ---------- */
 const url=p=>S.api.replace(/\/$/,'')+p;
 const fbMsg=m=>({EMAIL_EXISTS:'That email already has an account. Log in instead.',INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_PASSWORD:'Wrong email or password.',EMAIL_NOT_FOUND:'No account with that email.',WEAK_PASSWORD:'Use a password of at least 6 characters.',INVALID_EMAIL:'Enter a valid email address.',USER_DISABLED:'This account is disabled.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a bit and try again.',MISSING_PASSWORD:'Enter your password.'}[(m||'').split(' ')[0]]||'Something went wrong. Try again.');
 async function fb(path,body){
@@ -395,7 +385,6 @@ $('#aGo').onclick=async()=>{
   }catch(e){aErr(e.message)}finally{$('#aGo').disabled=false;$('#aLd').style.display='none'}};
 $$('#vAuth input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
 
-/* ---------- chats ---------- */
 const chat=()=>S.chats.find(c=>c.id===S.cur);
 function newChat(){const c={id:Date.now().toString(36),title:'New chat',msgs:[],t:Date.now()};S.chats.unshift(c);S.cur=c.id;save();paintList();paintMsgs();closeSb()}
 function paintList(){const l=$('#chatList');l.innerHTML='<h4>Recent</h4>';
@@ -409,7 +398,6 @@ function paintMsgs(){const c=chat(),m=$('#msgs');m.innerHTML='';
   if(has)c.msgs.forEach(x=>m.append(bubble(x)));$('#title').textContent=c?.title||'New chat';scrollEnd(true)}
 function scrollEnd(f){const s=$('#scroll');if(f||s.scrollHeight-s.scrollTop-s.clientHeight<160)s.scrollTop=s.scrollHeight}
 
-/* ---------- markdown (small, safe) ---------- */
 function md(src){const blocks=[];
   let t=esc(src).replace(/```(\w*)\n?([\s\S]*?)```/g,(_,l,c)=>{blocks.push({l,c});return '\u0000'+(blocks.length-1)+'\u0000'});
   t=t.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<i>$2</i>')
@@ -437,7 +425,6 @@ $('#msgs').addEventListener('click',async e=>{
   if(b.dataset.a==='print')printEl(b.closest('.msg'));
   if(b.dataset.a==='redo'&&!S.busy){const c=chat(),i=c.msgs.indexOf(m);c.msgs=c.msgs.slice(0,i);save();paintMsgs();run()}});
 
-/* ---------- send / stream ---------- */
 const inp=$('#inp');
 inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,200)+'px';gate()});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();send()}});
@@ -490,7 +477,6 @@ async function run(){
   if(reply.content){c.msgs.push(reply);save();el.replaceWith(bubble(reply))}
   S.busy=false;S.ctl=null;gate()}
 
-/* ---------- uploads (parallel, with progress, cancel) ---------- */
 function paintChips(){const w=$('#chips');w.innerHTML='';
   S.files.forEach(f=>{const e=document.createElement('span');e.className='chip';
     e.innerHTML=`<span></span>${f.state==='up'?'<span class="bar"><i></i></span>':f.state==='err'?ic('alert'):''}<button class="ic sm" aria-label="Remove" style="width:24px;height:24px">${ic('x')}</button>`;
@@ -516,7 +502,6 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dc=0;$('#drop').classList.remove('on');if(e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
 inp.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addFiles(f)}});
 
-/* ---------- server files (Render disk) ---------- */
 $('#filesBtn').onclick=()=>{open('#vFiles');refreshFiles()};
 $('#fRef').onclick=()=>refreshFiles();
 async function refreshFiles(silent){
@@ -557,13 +542,11 @@ function printBlob(blob,name){const u=URL.createObjectURL(blob);
     f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch{window.open(u)}setTimeout(()=>{f.remove();URL.revokeObjectURL(u)},60000)};document.body.append(f)}
   else{window.open(u);toast('This type cannot print directly. Opened for viewing.','err')}}
 
-/* ---------- chat export / print ---------- */
 function chatText(){const c=chat();return c?'# '+c.title+'\n\n'+c.msgs.map(m=>'**'+(m.role==='user'?'You':'OOOR')+'**\n\n'+m.content).join('\n\n---\n\n'):''}
 $('#exportChat').onclick=()=>{if(!chat()?.msgs.length)return toast('Nothing to export yet.','err');saveBlob(new Blob([chatText()],{type:'text/markdown'}),(chat().title.replace(/[^\w-]+/g,'_')||'chat')+'.md')};
 function printEl(el){if(!can('print','Print'))return;$$('.msg').forEach(m=>m.style.display=m===el?'':'none');print();$$('.msg').forEach(m=>m.style.display='')}
 $('#printChat').onclick=()=>{if(!chat()?.msgs.length)return toast('Nothing to print yet.','err');if(can('print','Print'))print()};
 
-/* ---------- shell ---------- */
 const closeSb=()=>{$('#sb').classList.remove('on');$('#sbv').classList.remove('on')};
 $('#menuBtn').onclick=()=>{$('#sb').classList.add('on');$('#sbv').classList.add('on')};$('#sbv').onclick=closeSb;
 $('#newChat').onclick=newChat;$('#permBtn').onclick=()=>open('#vPerm');

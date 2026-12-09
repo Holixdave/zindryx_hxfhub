@@ -78,7 +78,6 @@ const text = s => new DOMParser().parseFromString(String(s || ""), "text/html").
 const J = async u => { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
 const U = (b, p) => b + "?" + new URLSearchParams(p);
 
-/* ---------- Free, keyless, CORS-friendly sources (shown inside the page) ---------- */
 const SRC = {
   ai:{name:"Claude’s answer", run: async q => {
     const s = window.claude ? await claude.use("sample") : null;
@@ -126,7 +125,6 @@ const TABS = {
   media:{label:"Music & Video",src:["itunes"],eng:"web"}
 };
 
-/* ---------- Every other search engine: opens in a new tab (they block embedding) ---------- */
 const ENG = {
   web:[["Google","https://www.google.com/search?q={q}"],["Bing","https://www.bing.com/search?q={q}"],["DuckDuckGo","https://duckduckgo.com/?q={q}"],["Brave","https://search.brave.com/search?q={q}"],["Yahoo","https://search.yahoo.com/search?p={q}"],["Yandex","https://yandex.com/search/?text={q}"],["Startpage","https://www.startpage.com/do/search?q={q}"],["Ecosia","https://www.ecosia.org/search?q={q}"],["Qwant","https://www.qwant.com/?q={q}"],["Baidu","https://www.baidu.com/s?wd={q}"],["Mojeek","https://www.mojeek.com/search?q={q}"],["SearXNG","https://searx.be/search?q={q}"],["YouTube","https://www.youtube.com/results?search_query={q}"],["Reddit","https://www.reddit.com/search/?q={q}"]],
   images:[["Google Images","https://www.google.com/search?tbm=isch&q={q}"],["Bing Images","https://www.bing.com/images/search?q={q}"],["DDG Images","https://duckduckgo.com/?iax=images&ia=images&q={q}"],["Brave Images","https://search.brave.com/images?q={q}"],["Yahoo Images","https://images.search.yahoo.com/search/images?p={q}"],["Yandex Images","https://yandex.com/images/search?text={q}"],["Pinterest","https://www.pinterest.com/search/pins/?q={q}"],["Flickr","https://www.flickr.com/search/?text={q}"],["Unsplash","https://unsplash.com/s/photos/{q}"],["Pexels","https://www.pexels.com/search/{q}/"]],
@@ -198,7 +196,6 @@ async function run(){
   });
 }
 
-/* ---------- Events ---------- */
 $("#f").addEventListener("submit", e => { e.preventDefault(); go($("#q").value); });
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); go($("#q").value); } });
 $("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b && query) go(query, b.dataset.t, false), hist[idx] && (hist[idx].t = b.dataset.t); else if (b){ tab = b.dataset.t; drawTabs(); } });
