@@ -309,7 +309,7 @@ function listenForCandidates(callId) {
       snap.docChanges().forEach((change) => {
         if (change.type !== "added") return;
         const d = change.doc.data();
-        if (d.userId === myUid) return; // skip our own
+        if (d.userId === myUid) return;
         pc.addIceCandidate(new RTCIceCandidate({
           candidate: d.candidate, sdpMid: d.sdpMid, sdpMLineIndex: d.sdpMLineIndex,
         })).catch((e) => log("addIceCandidate error: " + e.message));

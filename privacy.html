@@ -119,7 +119,7 @@
       </div>
   </div>
   <p class="drawer-label">Menu</p>
-  <nav aria-label="Pages"><a href="/">Join a group</a><a href="/zindryx_join">Download</a><a href="/docs">About &amp; features</a><a href="/ooor_web">OOOR AI</a><a href="/terms">Terms</a><a href="/privacy" class="active">Privacy</a></nav>
+  <nav aria-label="Pages"><a href="/">Join a group</a><a href="/zindryx_join">Download</a><a href="/docs">About &amp; features</a><a href="/jamb">JAMB 2027</a><a href="/ooor_web">OOOR AI</a><a href="/terms">Terms</a><a href="/privacy" class="active">Privacy</a></nav>
   <a class="drawer-dl dl" href="/zindryx_join">Download for Android</a>
 </aside>
 <div class="wrap">
@@ -186,7 +186,6 @@
       $("subtitle").textContent = sub || " ";
       view("content");
     } catch (e) {
-      console.error("Couldn't load privacy_policy:", e.code, e.message);
       $("error-text").textContent = e.code === "permission-denied" ? "This page is temporarily unavailable." : "Couldn't load this page. Check your connection and try again.";
       $("retry").classList.remove("hidden");
       view("error");

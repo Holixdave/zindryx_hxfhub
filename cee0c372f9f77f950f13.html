@@ -426,7 +426,7 @@ opacity: 0.7;
 let audioCtx = null;
 let recognition = null;
 let isListeningForCommands = false;
-let currentQuestionIndex = 2; // 0-based (showing Q3)
+let currentQuestionIndex = 2;
 const totalQuestions = 10;
 const questions = [
 {q: "What is 2 + 2?", opts: ["2", "4", "8", "22"], correct: 1},
@@ -469,8 +469,8 @@ setTimeout(() => playTone(180, 'sawtooth', 0.35), 200);
 }
 
 function playCommandChime() {
-playTone(659.25, 'sine', 0.1); // E5
-setTimeout(() => playTone(783.99, 'sine', 0.15), 80); // G5
+playTone(659.25, 'sine', 0.1);
+setTimeout(() => playTone(783.99, 'sine', 0.15), 80);
 }
 
 function speakText(text, callback) {
@@ -503,12 +503,11 @@ handleVoiceCommand(transcript);
 };
 
 rec.onerror = (event) => {
-console.error('Speech recognition error:', event.error);
 };
 
 rec.onend = () => {
 if (isListeningForCommands) {
-rec.start(); // Restart if stopped
+rec.start();
 }
 };
 

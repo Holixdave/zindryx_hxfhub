@@ -357,7 +357,7 @@
       </div>
   </div>
   <p class="drawer-label">Menu</p>
-  <nav aria-label="Pages"><a href="/" class="active">Join a group</a><a href="/zindryx_join">Download</a><a href="/docs">About &amp; features</a><a href="/ooor_web">OOOR AI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+  <nav aria-label="Pages"><a href="/" class="active">Join a group</a><a href="/zindryx_join">Download</a><a href="/docs">About &amp; features</a><a href="/jamb">JAMB 2027</a><a href="/ooor_web">OOOR AI</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
   <a class="drawer-dl dl" href="/zindryx_join">Download for Android</a>
 </aside>
 
@@ -480,6 +480,7 @@
 
 </div>
 
+<div style="max-width:460px;margin:8px auto 0;padding:0 20px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px"><h2 style="font-family:Poppins,sans-serif;font-size:18px;font-weight:600;margin:0 0 10px;color:var(--text)">New here? Here's what's going on</h2><p style="font-size:15px;line-height:1.7;color:var(--text-secondary,var(--text-muted));margin:0 0 12px">Someone invited you to a Zindryx group. Zindryx is where JAMB and WAEC students study together: practise exams, ask questions and share notes without the noise.</p><p style="font-size:15px;line-height:1.7;color:var(--text-secondary,var(--text-muted));margin:0 0 12px">Sign in on this page to join the group. If you don't have the app yet, download it first, then come back to this link and it will open right inside Zindryx.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px"><a href="/zindryx_join" style="display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:10px;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;text-decoration:none;background:var(--btn-bg);color:var(--btn-fg)">Download the app</a><a href="/jamb" style="display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:10px;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--border);color:var(--text)">JAMB 2027 guide</a></div></div></div>
 <div class="footer">
   Messages are stored on Firebase Google Firestore.<br>
   <a href="#" id="learn-more-link">Learn more</a> about how Zindryx handles invites.<br><a href="/zindryx_join">Download the app</a><br><a href="/docs">About Zindryx: features and help</a><br>Zindryx on Chadiva Virtuals
@@ -647,10 +648,9 @@
   $("retry-btn").addEventListener("click", () => location.reload());
 
   const code = getCode();
-  let inviteDoc = null; // { ref, data, groupRef }
+  let inviteDoc = null;
 
   if (!code) {
-    console.warn("No code detected. Expected a code, e.g. " + SITE + "/?code=abc1234");
     show("landing");
     openSheet(
       "No code detected",
@@ -658,13 +658,12 @@
       "Enter a code"
     );
   } else if (!CODE_PATTERN.test(code)) {
-    console.warn("Invalid code format:", code);
     showProblem("invalid");
   } else {
     show("loading");
     initFirebase()
       .then(() => onAuthStateChanged(auth, (user) => { loadInvite(user); }))
-      .catch((e) => { console.error("Firebase failed to load:", e); showProblem("error", String(e)); });
+      .catch((e) => { showProblem("error", String(e)); });
   }
 
   async function loadInvite(user) {
@@ -700,7 +699,7 @@
         $("signin-group-name").textContent = "Join " + groupName;
         $("signin-line").textContent = countText;
         setPhoto("signin-avatar");
-        $("signin-google-btn").onclick = () => { signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => console.warn("Google sign-in:", e.code)); };
+        $("signin-google-btn").onclick = () => { signInWithPopup(auth, new GoogleAuthProvider()).catch(() => {}); };
         $("signin-email-btn").onclick = () => doEmailLogin();
         show("signin");
         return;
@@ -714,7 +713,6 @@
       $("join-btn").onclick = () => joinGroup(user, groupRef, groupName);
 
     } catch (e) {
-      console.error("Invite lookup failed:", e.code, e.message);
       showProblem("error", (e.code || "") + ": " + (e.message || e));
     }
   }
@@ -804,7 +802,6 @@
       show("success");
       openApp();
     } catch (e) {
-      console.error("Join failed:", e.code, e.message);
       $("join-error").textContent = "Couldn't join. Try again.";
       $("join-error").classList.remove("hidden");
       btn.disabled = false;
