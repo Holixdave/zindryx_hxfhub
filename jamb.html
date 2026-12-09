@@ -499,18 +499,9 @@
     list.appendChild(a);
   });
 
-  function cancel() { if (timer) { clearTimeout(timer); timer = null; } }
-  document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); });
-  window.addEventListener("pagehide", cancel);
-
   function openApp(path) {
     if (!isAndroid) { window.location.href = DOWNLOAD; return; }
     hint.textContent = "Opening Zindryx…";
-    cancel();
-    timer = setTimeout(function () {
-      hint.textContent = "Looks like you don't have the app yet. Taking you to the download page…";
-      window.location.href = DOWNLOAD;
-    }, 2200);
     window.location.href = HOST + path;
   }
   ["openApp", "openApp2", "openApp3"].forEach(function (id) {
