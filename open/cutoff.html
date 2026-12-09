@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University cut-off marks | Zindryx</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://linking.chadivavirtuals.name.ng/jamb">
+<link rel="icon" type="image/png" href="https://linking.chadivavirtuals.name.ng/zindryx-favicon.png">
+<script>
+(function(){var t="light";try{var s=localStorage.getItem("zindryx-theme");if(s==="dark"||s==="light")t=s;else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{--bg:#FAF7F2;--surface:#fff;--border:#ECE4D8;--text:#1A0033;--sec:#5C5468;--btn-bg:#111;--btn-fg:#fff}
+[data-theme="dark"]{--bg:#131019;--surface:#1C1C1E;--border:#2E2A38;--text:#F2EEFA;--sec:#B8B0C6;--btn-bg:#fff;--btn-fg:#111}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--text);font-family:'Lora',serif}
+.card{max-width:440px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;text-align:center}
+.brand{font:700 20px 'Poppins',sans-serif;color:#BB86FC;letter-spacing:.02em;margin:0 0 16px}
+h1{font:600 22px 'Poppins',sans-serif;margin:0 0 10px;line-height:1.3}
+p{font-size:15.5px;line-height:1.7;color:var(--sec);margin:0 0 16px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:10px;font:600 14.5px 'Poppins',sans-serif;text-decoration:none;background:var(--btn-bg);color:var(--btn-fg);margin-top:10px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.small{font-size:13px;margin:14px 0 0;min-height:1.3em}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="brand">ZINDRYX</p>
+  <h1>University cut-off marks</h1>
+  <p>This link opens <b>the university cut-off marks list</b> inside the Zindryx app. If the app didn't open, you may not have it yet, or you're in a browser that can't open apps.</p>
+  <a class="btn hidden" id="open" href="#">Open in Zindryx app</a>
+  <a class="btn" href="/zindryx_join">Download Zindryx for Android</a>
+  <a class="btn ghost" href="/jamb#university">Read it on the web instead</a>
+  <p class="small" id="note"></p>
+</div>
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var here = location.host + location.pathname.replace(/\.html$/, "");
+  var open = document.getElementById("open"), note = document.getElementById("note");
+  if (android) {
+    open.href = "intent://" + here + "#Intent;scheme=https;package=com.zindryx.hxfhub;S.browser_fallback_url=" + encodeURIComponent(location.origin + "/zindryx_join") + ";end";
+    open.classList.remove("hidden");
+    var left = 4, t = setInterval(function () {
+      note.textContent = "No app? Taking you to the download page in " + left + "…";
+      if (left-- <= 0) { clearInterval(t); location.replace("/zindryx_join"); }
+    }, 1000);
+    document.addEventListener("click", function () { clearInterval(t); note.textContent = ""; });
+  } else {
+    note.textContent = "The Zindryx app is for Android.";
+  }
+})();
+</script>
+</body>
+</html>
