@@ -188,7 +188,7 @@ details.thk li{margin:3px 0}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line-strong);background:var(--card);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;max-width:260px}
 .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip .bar{height:3px;background:var(--line);border-radius:3px;width:48px;overflow:hidden}.chip .bar i{display:block;height:100%;background:var(--brown);width:0}
-.dock{min-width:0;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line)}
+.dock{position:relative;min-width:0;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line)}
 .box{max-width:820px;margin:0 auto;background:var(--card);border:1.5px solid var(--line-strong);border-radius:22px;padding:10px 10px 10px 12px;display:flex;flex-direction:column;gap:6px}
 .box:focus-within{border-color:var(--brown)}
 .box textarea{width:100%;border:0;outline:0;resize:none;background:none;max-height:200px;min-height:26px;padding:6px 6px 0;line-height:1.5}
@@ -245,7 +245,13 @@ details.thk li{margin:3px 0}
 .toast.ok svg{color:var(--ok)}.toast.err svg{color:var(--bad)}
 @keyframes up{from{opacity:0;transform:translateY(8px)}}
 .sbv{display:none}
-.sb-close{display:none;margin-left:auto}
+.jump{position:absolute;left:50%;top:-54px;transform:translate(-50%,8px);z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,border-color .15s}
+.jump.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.jump:hover{border-color:var(--brown);color:var(--brown)}
+.sb-close{display:inline-flex;margin-left:auto}
+.app.collapsed{grid-template-columns:minmax(0,1fr)}
+.app.collapsed .sb{display:none}
+.app.collapsed .menu{display:inline-flex}
 .sb-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}
 .sb-foot small{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .sb-links{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 4px;font-size:12px}
@@ -400,6 +406,7 @@ body{overflow:visible;background:#fff}.sb,.top,.sbar,.dock,.toasts,.veil,.acts,.
 </div></div>
 
 <div class="dock">
+<button class="jump" id="jump" type="button" aria-label="Jump to latest message" title="Jump to latest"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
 <div class="box" id="box">
 <div class="chips" id="chips" style="margin:0"></div>
 <textarea id="inp" rows="1" placeholder="Message OOOR" spellcheck="false"></textarea>
@@ -1092,8 +1099,10 @@ $('#sNext').onclick=()=>step(1);$('#sPrev').onclick=()=>step(-1);
 
 /* ───────── layout ───────── */
 const closeSb=()=>{$('#sb').classList.remove('on');$('#sbv').classList.remove('on');$('#menuBtn').focus?.({preventScroll:true})};
-const openSb=()=>{$('#sb').classList.add('on');$('#sbv').classList.add('on');$('#sbClose').focus({preventScroll:true})};
-$('#menuBtn').onclick=openSb;$('#sbv').onclick=closeSb;$('#sbClose').onclick=closeSb;
+const openSb=()=>{if(innerWidth>900){setCollapsed(false);return}$('#sb').classList.add('on');$('#sbv').classList.add('on');$('#sbClose').focus({preventScroll:true})};
+const setCollapsed=v=>{$('.app').classList.toggle('collapsed',v);try{localStorage.setItem('ooor_sb',v?'1':'0')}catch{}};
+try{if(localStorage.getItem('ooor_sb')==='1')$('.app').classList.add('collapsed')}catch{}
+$('#menuBtn').onclick=openSb;$('#sbv').onclick=closeSb;$('#sbClose').onclick=()=>{if(innerWidth>900){setCollapsed(true);$('#menuBtn').focus({preventScroll:true})}else closeSb()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sb').classList.contains('on')&&!$('.veil.on'))closeSb()});
 addEventListener('resize',()=>{if(innerWidth>900){$('#sb').classList.remove('on');$('#sbv').classList.remove('on')}});
 ['#newChat','#chatList','#filesBtn','#permBtn'].forEach(q=>{const e=$(q);e&&e.addEventListener('click',ev=>{if(innerWidth<=900&&(q!=='#chatList'||ev.target.closest('.chat-item')&&!ev.target.closest('.ic'))){$('#sb').classList.remove('on');$('#sbv').classList.remove('on')}})});
@@ -1108,6 +1117,15 @@ let st=get();if(st!=='light'&&st!=='dark')st='system';apply(st,false);
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.mode,true)));
 $('#themeQuick').addEventListener('click',()=>apply(root.getAttribute('data-theme')==='dark'?'light':'dark',true));
 if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(root.getAttribute('data-mode')==='system')apply('system',false)})})();
+
+/* ───────── jump to bottom ───────── */
+(function(){const sc=$('#scroll'),j=$('#jump');
+const upd=()=>j.classList.toggle('on',sc.scrollHeight-sc.scrollTop-sc.clientHeight>240);
+sc.addEventListener('scroll',upd,{passive:true});
+new MutationObserver(upd).observe($('#msgs'),{childList:true,subtree:true,characterData:true});
+addEventListener('resize',upd);
+j.onclick=()=>sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'});
+setInterval(upd,800)})();
 
 /* ───────── cookie dialog ───────── */
 (function(){const K='zindryx-cookie',box=$('#ck');let mem=null;
