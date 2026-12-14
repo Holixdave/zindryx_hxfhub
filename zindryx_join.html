@@ -183,6 +183,16 @@
   .drawer-label { font-family: var(--font-head); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px 4px; }
   @media (max-width: 720px) { .topbar .seg { display: none; } .btn-top { margin-left: auto; } }
   @media (max-width: 380px) { .topbar .brand { font-size: 17px; } .btn-top { padding: 8px 10px; } }
+
+  .hm-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 0 14px; margin-bottom: 14px; overflow: hidden; }
+  .hm-card h2 { font-family: var(--font-head); font-size: 14px; font-weight: 600; margin: 0 0 6px; padding: 0 18px; }
+  .hm-card p { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 0 0 12px; padding: 0 18px; }
+  .hm-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 18px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .hm-shot { flex: 0 0 58%; margin: 0; scroll-snap-align: center; }
+  .hm-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); }
+  .hm-shot figcaption { text-align: center; margin-top: 8px; }
+  .hm-shot figcaption b { display: block; font-family: var(--font-head); font-size: 12.5px; font-weight: 600; }
+  .hm-shot figcaption span { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -244,6 +254,8 @@
     <h2>All versions</h2>
     <div id="version-list"></div>
   </div>
+
+  <div class="hm-card"><h2>Pick the home screen that suits you</h2><p>Zindryx comes with different home screen looks. Swipe to see them.</p><div class="hm-strip"><figure class="hm-shot"><img src="/img/app-home-classic.webp" width="720" height="1950" loading="lazy" alt="Zindryx Classic home screen with a two-column grid of study tools"><figcaption><b>Classic</b><span>Two-column feature grid</span></figcaption></figure><figure class="hm-shot"><img src="/img/app-home-list.webp" width="720" height="1994" loading="lazy" alt="Zindryx List home screen with the JAMB countdown and tools in a single column"><figcaption><b>List</b><span>Countdown first, one tool per row</span></figcaption></figure><figure class="hm-shot"><img src="/img/app-home-compact.webp" width="720" height="1824" loading="lazy" alt="Zindryx Compact home screen with a three-column grid of study tools"><figcaption><b>Compact</b><span>Three-column grid, more on screen</span></figcaption></figure><figure class="hm-shot"><img src="/img/app-home-study.webp" width="720" height="1976" loading="lazy" alt="Zindryx Study first home screen with CBT mode and Practice mode highlighted at the top"><figcaption><b>Study first</b><span>CBT and Practice on top</span></figcaption></figure></div></div>
 
   <div class="card">
     <details>
