@@ -134,7 +134,7 @@
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-  h1 {
+  h1, #invalid-title, #signin-group-name, #group-name, #success-title {
     font-family: var(--font-head);
     font-size: 18px; font-weight: 600;
     margin: 0 0 6px;
@@ -433,7 +433,7 @@
     <div class="icon-x">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
     </div>
-    <h1 id="invalid-title">Invalid code</h1>
+    <h2 id="invalid-title">Invalid code</h2>
     <p class="sub" id="invalid-reason">We couldn't find an invite with this code.</p>
     <p class="muted" id="invalid-hint">Check the code and try again.</p>
     <button id="retry-btn" class="hidden">Try again</button>
@@ -444,7 +444,7 @@
     <div class="avatar" id="signin-avatar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 15c2.8.2 4.7 1.9 4.7 5"/></svg>
     </div>
-    <h1 id="signin-group-name">Join a group</h1>
+    <h2 id="signin-group-name">Join a group</h2>
     <p class="sub" id="signin-line" style="margin-bottom:18px;"></p>
 
     <input type="email" id="signin-email" placeholder="Email" style="width:100%; padding:11px 13px; margin-bottom:9px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:var(--font-body); font-size:14px;">
@@ -470,7 +470,7 @@
     <div class="avatar" id="group-avatar">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 15c2.8.2 4.7 1.9 4.7 5"/></svg>
     </div>
-    <h1 id="group-name">Group</h1>
+    <h2 id="group-name">Group</h2>
     <p class="sub" id="inviter-line"></p>
     <p class="muted" id="expiry-line"></p>
     <button id="join-btn">Join group</button>
@@ -481,7 +481,7 @@
     <div class="icon-check">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>
     </div>
-    <h1 id="success-title">You joined the group</h1>
+    <h2 id="success-title">You joined the group</h2>
     <p class="sub">You've been added to the member list.</p>
     <button id="open-app-btn">Open group chat</button>
     <button id="open-web-btn" class="secondary">Learn more</button>
